@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
-import spawn from "cross-spawn";
+import { spawnSync } from "cross-spawn";
 import minimist from "minimist";
 import * as prompts from "@clack/prompts";
 import colors from "picocolors";
@@ -13,7 +13,6 @@ const {
   blue,
   cyan,
   green,
-  magenta,
   yellow,
 } = colors;
 
@@ -32,114 +31,108 @@ Options:
   -t, --template NAME        use a specific template
 
 Available templates:
-${green("node-base-ts        node-base")}
-${green("node-routing-ts     node-routing")}
-${green("node-fs-routing-ts  node-fs-routing")}
-${green("node-jsx-ts         node-jsx")}
-${green("node-ssr-ts         node-ssr")}
-${green("node-ssr-jsx-ts     node-ssr-jsx")}
-${magenta("deno-base-ts        deno-base")}
-${magenta("deno-routing-ts     deno-routing")}
-${magenta("deno-fs-routing-ts  deno-fs-routing")}
-${magenta("deno-jsx-ts         deno-jsx")}
-${magenta("deno-ssr-ts         deno-ssr")}
-${magenta("deno-ssr-jsx-ts     deno-ssr-jsx")}
-${cyan("vike-ts             vike")}
-${cyan("vike-jsx-ts         vike-jsx")}
+${green("base-ts       base")}
+${green("routing-ts    routing")}
+${green("fs-routing-ts fs-routing")}
+${green("jsx-ts        jsx")}
+${green("ssr-ts        ssr")}
+${green("ssr-jsx-ts    ssr-jsx")}
+${cyan("vike-ts       vike")}
+${cyan("vike-jsx-ts   vike-jsx")}
 `;
 
 const ALL_TEMPLATES = [
   {
-    name: "node-base",
+    name: "base",
     color: green,
     variants: [
       {
-        name: "node-base",
+        name: "base",
         display: "JavaScript",
         color: yellow,
       },
       {
-        name: "node-base-ts",
+        name: "base-ts",
         display: "TypeScript",
         color: blue,
       },
     ],
   },
   {
-    name: "node-routing",
+    name: "routing",
     color: green,
     variants: [
       {
-        name: "node-routing",
+        name: "routing",
         display: "JavaScript",
         color: yellow,
       },
       {
-        name: "node-routing-ts",
+        name: "routing-ts",
         display: "TypeScript",
         color: blue,
       },
     ],
   },
   {
-    name: "node-fs-routing",
+    name: "fs-routing",
     color: green,
     variants: [
       {
-        name: "node-fs-routing",
+        name: "fs-routing",
         display: "JavaScript",
         color: yellow,
       },
       {
-        name: "node-fs-routing-ts",
+        name: "fs-routing-ts",
         display: "TypeScript",
         color: blue,
       },
     ],
   },
   {
-    name: "node-jsx",
+    name: "jsx",
     color: green,
     variants: [
       {
-        name: "node-jsx",
+        name: "jsx",
         display: "JavaScript",
         color: yellow,
       },
       {
-        name: "node-jsx-ts",
+        name: "jsx-ts",
         display: "TypeScript",
         color: blue,
       },
     ],
   },
   {
-    name: "node-ssr",
+    name: "ssr",
     color: green,
     variants: [
       {
-        name: "node-ssr",
+        name: "ssr",
         display: "JavaScript",
         color: yellow,
       },
       {
-        name: "node-ssr-ts",
+        name: "ssr-ts",
         display: "TypeScript",
         color: blue,
       },
     ],
   },
   {
-    name: "node-ssr-jsx",
+    name: "ssr-jsx",
     color: green,
     variants: [
       {
-        name: "node-ssr-jsx",
+        name: "ssr-jsx",
         display: "JavaScript",
         color: yellow,
       },
       {
-        name: "node-ssr-jsx-ts",
+        name: "ssr-jsx-ts",
         display: "TypeScript",
         color: blue,
       },
@@ -172,102 +165,6 @@ const ALL_TEMPLATES = [
       },
       {
         name: "vike-jsx-ts",
-        display: "TypeScript",
-        color: blue,
-      },
-    ],
-  },
-  {
-    name: "deno-base",
-    color: magenta,
-    variants: [
-      {
-        name: "deno-base",
-        display: "JavaScript",
-        color: yellow,
-      },
-      {
-        name: "deno-base-ts",
-        display: "TypeScript",
-        color: blue,
-      },
-    ],
-  },
-  {
-    name: "deno-routing",
-    color: magenta,
-    variants: [
-      {
-        name: "deno-routing",
-        display: "JavaScript",
-        color: yellow,
-      },
-      {
-        name: "deno-routing-ts",
-        display: "TypeScript",
-        color: blue,
-      },
-    ],
-  },
-  {
-    name: "deno-fs-routing",
-    color: magenta,
-    variants: [
-      {
-        name: "deno-fs-routing",
-        display: "JavaScript",
-        color: yellow,
-      },
-      {
-        name: "deno-fs-routing-ts",
-        display: "TypeScript",
-        color: blue,
-      },
-    ],
-  },
-  {
-    name: "deno-ssr",
-    color: magenta,
-    variants: [
-      {
-        name: "deno-ssr",
-        display: "JavaScript",
-        color: yellow,
-      },
-      {
-        name: "deno-ssr-ts",
-        display: "TypeScript",
-        color: blue,
-      },
-    ],
-  },
-  {
-    name: "deno-jsx",
-    color: magenta,
-    variants: [
-      {
-        name: "deno-jsx",
-        display: "JavaScript",
-        color: yellow,
-      },
-      {
-        name: "deno-jsx-ts",
-        display: "TypeScript",
-        color: blue,
-      },
-    ],
-  },
-  {
-    name: "deno-ssr-jsx",
-    color: magenta,
-    variants: [
-      {
-        name: "deno-ssr-jsx",
-        display: "JavaScript",
-        color: yellow,
-      },
-      {
-        name: "deno-ssr-jsx-ts",
         display: "TypeScript",
         color: blue,
       },
@@ -426,7 +323,7 @@ async function init() {
     const replacedArgs = args.map((arg) =>
       arg.replace("TARGET_DIR", () => targetDir)
     );
-    const { status } = spawn.sync(command, replacedArgs, {
+    const { status } = spawnSync(command, replacedArgs, {
       stdio: "inherit",
     });
     process.exit(status ?? 0);
@@ -450,24 +347,25 @@ async function init() {
   };
 
   const files = fs.readdirSync(templateDir);
-  for (const file of files.filter((f) => f !== "package.json")) {
+  for (
+    const file of files.filter((f) =>
+      f !== "package.json" && f !== "node_modules" && f !== "dist"
+    )
+  ) {
     write(file);
   }
 
-  const isDeno = template.startsWith("deno-");
-  if (!isDeno) {
-    const pkg = JSON.parse(
-      fs.readFileSync(path.join(templateDir, `package.json`), "utf-8"),
-    );
+  const pkg = JSON.parse(
+    fs.readFileSync(path.join(templateDir, `package.json`), "utf-8"),
+  );
 
-    pkg.name = packageName;
-    let packageJSON = JSON.stringify(pkg, null, 2);
-    if (pkgManager !== "npm") {
-      packageJSON = packageJSON.replace(/npm run/gm, pkgManager + " run");
-    }
-
-    write("package.json", packageJSON + "\n");
+  pkg.name = packageName;
+  let packageJSON = JSON.stringify(pkg, null, 2);
+  if (pkgManager !== "npm") {
+    packageJSON = packageJSON.replace(/npm run/gm, pkgManager + " run");
   }
+
+  write("package.json", packageJSON + "\n");
 
   let doneMessage = "";
   const cdProjectName = path.relative(cwd, root);
@@ -477,19 +375,15 @@ async function init() {
       cdProjectName.includes(" ") ? `"${cdProjectName}"` : cdProjectName
     }`;
   }
-  if (!isDeno) {
-    switch (pkgManager) {
-      case "yarn":
-        doneMessage += "\n  yarn";
-        doneMessage += "\n  yarn dev";
-        break;
-      default:
-        doneMessage += `\n  ${pkgManager} install`;
-        doneMessage += `\n  ${pkgManager} run dev`;
-        break;
-    }
-  } else {
-    doneMessage += `\n  deno task dev`;
+  switch (pkgManager) {
+    case "yarn":
+      doneMessage += "\n  yarn";
+      doneMessage += "\n  yarn dev";
+      break;
+    default:
+      doneMessage += `\n  ${pkgManager} install`;
+      doneMessage += `\n  ${pkgManager} run dev`;
+      break;
   }
   prompts.outro(doneMessage);
 }
@@ -504,7 +398,7 @@ function copy(src, dest) {
     copyDir(src, dest);
   } else {
     if (
-      !["pnpm-lock", "bun.lockb", "yarn.lock", "package-lock"]
+      !["pnpm-lock", "pnpm-workspace.yaml", "bun.lockb", "yarn.lock", "package-lock"]
         .some((str) => src.includes(str))
     ) {
       fs.copyFileSync(src, dest);
@@ -528,10 +422,9 @@ function toValidPackageName(projectName) {
 }
 
 function copyDir(srcDir, destDir) {
-  // don't copy the node_modules and dist folders ?
-  // if (["node_modules/", "dist/"].some((str) => srcDir.includes(str))) return;
   fs.mkdirSync(destDir, { recursive: true });
   for (const file of fs.readdirSync(srcDir)) {
+    if (file === "node_modules" || file === "dist") continue;
     const srcFile = path.resolve(srcDir, file);
     const destFile = path.resolve(destDir, file);
     copy(srcFile, destFile);

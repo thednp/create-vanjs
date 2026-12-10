@@ -2,12 +2,17 @@
 
 ## Setup
 
-Run `pnpm i` to install the dependencies for all Node.js templates. You can then
-run each project individually with `pnpm dev`.
+Run `pnpm test` to install the dependencies for every template and verify
+that each dev server starts on port 5173. You can also run a single template
+on its own, for example:
 
-For Deno templates, they are installed on-the-fly when the `deno task dev`
-command is run. Check their project READMEs for more information.
+```bash
+node dev-test.js --filter=base
+# or, inside directory of your choose:
+pnpm install && pnpm dev
+```
 
 ## Update dependencies
 
-Run `pnpm update-deps`
+Run `pnpm up-deps` to update the root package and every template to the
+latest published versions.

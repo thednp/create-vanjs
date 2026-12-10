@@ -1,7 +1,7 @@
 /**
  * @fileoverview Development test runner for all VanJS templates.
  * @description This script automates testing of all template variants by:
- *   1. Installing/updating dependencies (pnpm for Node, deno for Deno)
+ *   1. Installing dependencies (pnpm)
  *   2. Starting the dev server for each template
  *   3. Verifying the server responds on port 5173
  *   4. Killing the server and reporting results
@@ -11,20 +11,25 @@
  *   node dev-test.js
  *
  *   # Run specific template(s) using filter regex
- *   node dev-test.js --filter=node-base
- *   node dev-test.js --filter=deno-routing
- *   node dev-test.js --filter="node|deno"
+ *   node dev-test.js --filter=base
+ *   node dev-test.js --filter=vike-jsx
+ *   node dev-test.js --filter="base|vike"
  *
- * @requires Node.js 18+
+ * @requires Node.js 20+
  */
 
 import { spawn } from "node:child_process";
 import fs from "node:fs/promises";
+import net from "node:net";
 import path from "node:path";
 
 const cwd = process.cwd();
-const WAIT_MS = 5000;
+// How long to keep the dev server alive after it first responds,
+// to catch servers that crash immediately after binding the port.
+const WAIT_MS = 1000;
 const PORT = 5173;
+
+const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const results = [];
 
@@ -87,19 +92,95 @@ async function waitForPort(port, timeoutMs = 15_000) {
     } catch {
       // port not ready
     }
-    await new Promise((r) => setTimeout(r, 500));
+    await delay(200);
   }
   throw new Error(`Port ${port} did not respond within ${timeoutMs}ms`);
 }
 
-async function killProcessTree(proc) {
-  if (proc.pid) {
+async function killProcessTree(proc, exited) {
+  if (!proc.pid || proc.exitCode !== null) return;
+  const killGroup = (signal) => {
     try {
-      process.kill(-proc.pid, "SIGTERM");
+      process.kill(-proc.pid, signal);
     } catch {
-      // already dead
+      try {
+        proc.kill(signal);
+      } catch {
+        // already dead
+      }
     }
+  };
+  killGroup("SIGTERM");
+  if (exited) {
+    // Return as soon as the process actually exits; only wait out the
+    // grace period when SIGTERM is ignored, then escalate to SIGKILL.
+    const done = await Promise.race([
+      exited.then(() => true),
+      delay(1500).then(() => false),
+    ]);
+    if (done) return;
+  } else {
+    await delay(1500);
+    if (proc.exitCode !== null) return;
   }
+  killGroup("SIGKILL");
+  if (exited) {
+    await Promise.race([exited, delay(1000)]);
+  } else {
+    await delay(500);
+  }
+}
+
+function isPortListening(port) {
+  return new Promise((resolve) => {
+    const socket = net.connect({ port, host: "localhost" });
+    socket.setTimeout(500);
+    socket.once("connect", () => {
+      socket.destroy();
+      resolve(true);
+    });
+    socket.once("timeout", () => {
+      socket.destroy();
+      resolve(false);
+    });
+    socket.once("error", () => resolve(false));
+  });
+}
+
+// Spawn the template's dev script directly (node_modules/.bin/<bin> or
+// `node <entry>`) instead of via `pnpm run dev`: the pnpm/vite-plus shim
+// reparents the server into its own process group, which defeats
+// group-kill cleanup and leaks servers between templates. Direct spawn
+// makes the spawned PID the server itself (bin shims exec), so killing
+// its process group is reliable, and skips the `pnpm run` deps check.
+// Dependencies are already installed by the explicit install step above.
+async function spawnDevServer(templatePath) {
+  const pkg = JSON.parse(
+    await fs.readFile(path.join(templatePath, "package.json"), "utf-8"),
+  );
+  const devScript = pkg.scripts?.dev ?? "";
+  const [bin, ...args] = devScript.trim().split(/\s+/).filter(Boolean);
+  if (!bin) throw new Error("Template has no dev script");
+  const options = {
+    cwd: templatePath,
+    stdio: "pipe",
+    detached: true,
+    env: { ...process.env, CI: "true" },
+  };
+  if (bin === "node") {
+    let entry = args[0];
+    if (entry && !/\.[a-z]+$/i.test(entry)) {
+      for (const ext of [".js", ".mjs"]) {
+        const candidate = path.join(templatePath, entry + ext);
+        if (await fs.stat(candidate).then(() => true).catch(() => false)) {
+          entry += ext;
+          break;
+        }
+      }
+    }
+    return spawn(process.execPath, [entry, ...args.slice(1)], options);
+  }
+  return spawn(path.join(templatePath, "node_modules", ".bin", bin), args, options);
 }
 
 const args = process.argv.slice(2);
@@ -112,145 +193,80 @@ if (filterRe) templates = templates.filter((d) => filterRe.test(d));
 
 for (const template of templates) {
   const templatePath = path.join(cwd, template);
-  const isNode = template.startsWith("template-node-") ||
-    template.startsWith("template-vike");
-  const isDeno = template.startsWith("template-deno-");
   const start = Date.now();
 
+  let devProc;
+  let exited;
   try {
-    let devProc;
+    // pnpm 12 needs build approval for esbuild (used by vike templates);
+    // a per-template workspace file (gitignored) provides it.
+    const localWorkspaceFile = path.join(templatePath, "pnpm-workspace.yaml");
+    await fs.writeFile(localWorkspaceFile, "allowBuilds:\n  esbuild: true\n");
 
-    if (isNode) {
-      const localWorkspaceFile = path.join(templatePath, "pnpm-workspace.yaml");
-      await fs.writeFile(localWorkspaceFile, "allowBuilds:\n  esbuild: true\n");
-
-      console.log(`[${template}] Installing dependencies...`);
-      await run(
-        "pnpm",
-        ["install", "--no-frozen-lockfile", "--trust-lockfile"],
-        {
-          cwd: templatePath,
-          env: { ...process.env, CI: "true" },
-        },
-        120_000,
-      );
-
-      console.log(`[${template}] Starting dev server...`);
-      devProc = spawn("pnpm", ["run", "dev"], {
+    console.log(`[${template}] Installing dependencies...`);
+    await run(
+      "pnpm",
+      ["install", "--no-frozen-lockfile", "--trust-lockfile"],
+      {
         cwd: templatePath,
-        stdio: "pipe",
-        detached: true,
         env: { ...process.env, CI: "true" },
-      });
+      },
+      120_000,
+    );
 
-      let stderr = "";
-      devProc.stderr?.on("data", (d) => (stderr += d.toString()));
-
-      await waitForPort(PORT, 15_000);
-
-      const exited = new Promise((resolve) => {
-        devProc.on("close", resolve);
-      });
-
-      await new Promise((resolve) => setTimeout(resolve, WAIT_MS));
-
-      // check if still alive
-      if (devProc.exitCode !== null) {
-        throw new Error(
-          `Dev server exited early with code ${devProc.exitCode}\n${stderr}`,
-        );
-      }
-
-      killProcessTree(devProc);
-      await exited.catch(() => {});
-
-      const duration = `${Date.now() - start}ms`;
-      console.log(`[${template}] Passed (${duration})`);
-      results.push({
-        template,
-        type: "node",
-        status: "pass",
-        duration,
-        error: "",
-      });
-      continue;
+    if (await isPortListening(PORT)) {
+      throw new Error(
+        `Port ${PORT} is already in use before starting ${template} ` +
+          `(leftover dev server?)`,
+      );
     }
 
-    if (isDeno) {
-      const hasNodeModules = await fs
-        .stat(path.join(templatePath, "node_modules"))
-        .then(() => true)
-        .catch(() => false);
-      if (hasNodeModules) {
-        console.log(`[${template}] Updating dependencies...`);
-        await run(
-          "deno",
-          ["cache", "--reload", "deno.json"],
-          { cwd: templatePath },
-          120_000,
-        );
-      } else {
-        console.log(`[${template}] Caching dependencies...`);
-        await run(
-          "deno",
-          ["cache", "deno.json"],
-          { cwd: templatePath },
-          120_000,
-        );
-      }
-      console.log(`[${template}] Starting dev server...`);
-      devProc = spawn("deno", ["task", "dev"], {
-        cwd: templatePath,
-        stdio: "pipe",
-        detached: true,
-      });
+    console.log(`[${template}] Starting dev server...`);
+    devProc = await spawnDevServer(templatePath);
 
-      let stderr = "";
-      devProc.stderr?.on("data", (d) => (stderr += d.toString()));
+    let stderr = "";
+    devProc.stderr?.on("data", (d) => (stderr += d.toString()));
 
-      await waitForPort(PORT, 15_000);
+    exited = new Promise((resolve) => {
+      devProc.on("close", resolve);
+    });
 
-      const exited = new Promise((resolve) => {
-        devProc.on("close", resolve);
-      });
-
-      await new Promise((resolve) => setTimeout(resolve, WAIT_MS));
-
-      // check if still alive
-      if (devProc.exitCode !== null) {
+    await Promise.race([
+      waitForPort(PORT, 15_000),
+      exited.then((code) => {
         throw new Error(
-          `Dev server exited early with code ${devProc.exitCode}\n${stderr}`,
+          `Dev server exited early with code ${code}\n${stderr}`,
         );
-      }
+      }),
+    ]);
 
-      killProcessTree(devProc);
-      await exited.catch(() => {});
+    await delay(WAIT_MS);
 
-      const duration = `${Date.now() - start}ms`;
-      console.log(`[${template}] Passed (${duration})`);
-      results.push({
-        template,
-        type: "deno",
-        status: "pass",
-        duration,
-        error: "",
-      });
-      continue;
+    // check if still alive
+    if (devProc.exitCode !== null) {
+      throw new Error(
+        `Dev server exited early with code ${devProc.exitCode}\n${stderr}`,
+      );
     }
 
+    await killProcessTree(devProc, exited);
+
+    const duration = `${Date.now() - start}ms`;
+    console.log(`[${template}] Passed (${duration})`);
     results.push({
       template,
-      type: "unknown",
-      status: "skip",
-      duration: "0ms",
+      type: "node",
+      status: "pass",
+      duration,
       error: "",
     });
   } catch (err) {
+    if (devProc) await killProcessTree(devProc, exited).catch(() => {});
     const duration = `${Date.now() - start}ms`;
     console.error(`[${template}] Failed (${duration}): ${err.message}`);
     results.push({
       template,
-      type: isNode ? "node" : isDeno ? "deno" : "unknown",
+      type: "node",
       status: "fail",
       duration,
       error: err.message.split("\n")[0],

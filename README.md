@@ -3,7 +3,7 @@
 Scaffolding your first VanJS project in seconds!
 
 > **Compatibility Note:** Vite requires [Node.js](https://nodejs.org/en/)
-> version 18+, 20+, 22+. However, some templates require a higher Node.js
+> version 20 or 22+. However, some templates require a higher Node.js
 > version to work, please upgrade if your package manager warns about it.
 
 ### Usage
@@ -19,13 +19,13 @@ pnpm create vanjs@latest
 ```
 
 ```bash
-# Deno:
-deno run -A npm:create-vanjs@latest
+# Bun:
+bun create vanjs@latest
 ```
 
 ```bash
-# Bun:
-bun create vanjs@latest
+# Vite+:
+vp create-vanjs@latest
 ```
 
 Then follow the prompts!
@@ -51,7 +51,7 @@ VanJS project, run:
 
 ```bash
 # npm
-npm create vanjs@latest my-vanjs-app -- --template node-base
+npm create vanjs@latest my-vanjs-app -- --template base
 ```
 
 ### Templates
@@ -60,34 +60,22 @@ Currently supported template presets include:
 
 | Template             | Try online                                                                                                   |
 | -------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `node-base`          | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-node-base)          |
-| `node-base-ts`       | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-node-base-ts)       |
-| `node-routing`       | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-node-routing)       |
-| `node-routing-ts`    | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-node-routing-ts)    |
-| `node-fs-routing`    | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-node-fs-routing)    |
-| `node-fs-routing-ts` | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-node-fs-routing-ts) |
-| `node-jsx`           | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-node-jsx)           |
-| `node-jsx-ts`        | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-node-jsx-ts)        |
-| `node-ssr`           | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-node-ssr)           |
-| `node-ssr-ts`        | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-node-ssr-ts)        |
-| `node-ssr-jsx`       | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-node-ssr-jsx)       |
-| `node-ssr-jsx-ts`    | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-node-ssr-jsx-ts)    |
+| `base`          | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-base)          |
+| `base-ts`       | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-base-ts)       |
+| `routing`       | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-routing)       |
+| `routing-ts`    | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-routing-ts)    |
+| `fs-routing`    | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-fs-routing)    |
+| `fs-routing-ts` | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-fs-routing-ts) |
+| `jsx`           | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-jsx)           |
+| `jsx-ts`        | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-jsx-ts)        |
+| `ssr`           | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-ssr)           |
+| `ssr-ts`        | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-ssr-ts)        |
+| `ssr-jsx`       | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-ssr-jsx)       |
+| `ssr-jsx-ts`    | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-ssr-jsx-ts)    |
 | `vike`               | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-vike)               |
 | `vike-ts`            | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-vike-ts)            |
 | `vike-jsx`           | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-vike-jsx)           |
 | `vike-jsx-ts`        | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-vike-jsx-ts)        |
-| `deno-base`          |                                                                                                              |
-| `deno-base-ts`       |                                                                                                              |
-| `deno-routing`       |                                                                                                              |
-| `deno-routing-ts`    |                                                                                                              |
-| `deno-fs-routing`    |                                                                                                              |
-| `deno-fs-routing-ts` |                                                                                                              |
-| `deno-jsx`           |                                                                                                              |
-| `deno-jsx-ts`        |                                                                                                              |
-| `deno-ssr`           |                                                                                                              |
-| `deno-ssr-ts`        |                                                                                                              |
-| `deno-ssr-jsx`       |                                                                                                              |
-| `deno-ssr-jsx-ts`    |                                                                                                              |
 
 ### Community Templates
 

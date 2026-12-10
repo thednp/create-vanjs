@@ -9,43 +9,23 @@ const __dirname = fileURLToPath(new URL(".", import.meta.url));
 // Template descriptions
 const DESCRIPTIONS = {
   // Node templates
-  "node-base": "A minimalist starter template for VanJS.",
-  "node-base-ts": "A minimalist starter template for VanJS.",
-  "node-routing":
+  "base": "A minimalist starter template for VanJS.",
+  "base-ts": "A minimalist starter template for VanJS.",
+  "routing":
     "A starter template for VanJS with basic client-side routing.",
-  "node-routing-ts":
+  "routing-ts":
     "A starter template for VanJS with basic client-side routing.",
-  "node-fs-routing":
+  "fs-routing":
     "A starter template for VanJS with client-side file-system routing.",
-  "node-fs-routing-ts":
+  "fs-routing-ts":
     "A starter template for VanJS with client-side file-system routing.",
-  "node-jsx": "A starter template for VanJS with JSX support.",
-  "node-jsx-ts": "A starter template for VanJS with JSX support.",
-  "node-ssr": "A fully-featured starter template for VanJS.",
-  "node-ssr-ts": "A fully-featured starter template for VanJS.",
-  "node-ssr-jsx":
+  "jsx": "A starter template for VanJS with JSX support.",
+  "jsx-ts": "A starter template for VanJS with JSX support.",
+  "ssr": "A fully-featured starter template for VanJS.",
+  "ssr-ts": "A fully-featured starter template for VanJS.",
+  "ssr-jsx":
     "A fully-featured starter template for VanJS with JSX support.",
-  "node-ssr-jsx-ts":
-    "A fully-featured starter template for VanJS with JSX support.",
-
-  // Deno templates
-  "deno-base": "A minimalist starter template for VanJS.",
-  "deno-base-ts": "A minimalist starter template for VanJS.",
-  "deno-routing":
-    "A starter template for VanJS with basic client-side routing.",
-  "deno-routing-ts":
-    "A starter template for VanJS with basic client-side routing.",
-  "deno-fs-routing":
-    "A starter template for VanJS with client-side file-system routing.",
-  "deno-fs-routing-ts":
-    "A starter template for VanJS with client-side file-system routing.",
-  "deno-jsx": "A starter template for VanJS with JSX support.",
-  "deno-jsx-ts": "A starter template for VanJS with JSX support.",
-  "deno-ssr": "A fully-featured starter template for VanJS.",
-  "deno-ssr-ts": "A fully-featured starter template for VanJS.",
-  "deno-ssr-jsx":
-    "A fully-featured starter template for VanJS with JSX support.",
-  "deno-ssr-jsx-ts":
+  "ssr-jsx-ts":
     "A fully-featured starter template for VanJS with JSX support.",
 
   // Vike templates
@@ -57,16 +37,11 @@ const DESCRIPTIONS = {
 
 async function getPackage(templateDir) {
   try {
-    const isDeno = templateDir.includes("deno-");
-    const pkgPath = isDeno
-      ? join(__dirname, templateDir, "deno.json")
-      : join(__dirname, templateDir, "package.json");
+    const pkgPath = join(__dirname, templateDir, "package.json");
     const pkg = JSON.parse(await readFile(pkgPath, "utf8"));
     return {
-      ...(isDeno ? { tasks: pkg?.tasks } : { scripts: pkg?.scripts }),
-      dependencies: isDeno
-        ? pkg.imports || {}
-        : { ...pkg.dependencies || {}, ...pkg.devDependencies || {} },
+      scripts: pkg?.scripts,
+      dependencies: { ...pkg.dependencies || {}, ...pkg.devDependencies || {} },
     };
   } catch (er) {
     throw new Error(`Cannot fetch dependencies for ${templateDir}`);
@@ -77,8 +52,6 @@ function getDependencies(pkg) {
   const result = {};
   const depsArray = Object.keys(pkg.dependencies);
   const deps = {
-    "@deno/vite-plugin":
-      "A plugin to enable Deno resolution inside Vite configurations.",
     "@tailwindcss/vite": "A plugin that integrates TailwindCSS with Vite.",
     "compression": "Node.js compression middleware.",
     "daisyui":
@@ -151,20 +124,21 @@ function getResources(pkg) {
   return result;
 }
 
-function generateFeatures(templateName) {
-  const isDeno = templateName.includes("deno");
+function generateFeatures(templateDir) {
+  const templateName = templateDir.replace(/^template-/, "");
   const isVike = templateName.includes("vike");
-  const isFSRouting = templateName.includes("-fs-routing");
-  const isRouting = templateName.includes("routing-") && !isFSRouting;
-  const isSSR = templateName.includes("-ssr");
+  const isFSRouting = templateName === "fs-routing" ||
+    templateName.startsWith("fs-routing-");
+  const isRouting =
+    (templateName === "routing" || templateName.startsWith("routing-")) &&
+    !isFSRouting;
+  const isSSR = templateName === "ssr" || templateName.startsWith("ssr-");
   const isTypescript = templateName.endsWith("-ts");
-  const isJSX = templateName.includes("-jsx");
+  const isJSX = templateName === "jsx" || templateName.startsWith("jsx-") ||
+    templateName.includes("-jsx");
   const features = [];
 
-  if (isDeno) {
-    features.push(`* Deno Configuration (works with Deno exclusively)`);
-  }
-  if (!isDeno) features.push(`* NodeJS Configuration (works with any runtime)`);
+  features.push(`* NodeJS Configuration (works with any runtime)`);
   if (isVike) {
     features.push(
       `* Vike Full Configuration (without dedicated Vike integration plugin)`,
@@ -182,13 +156,12 @@ function generateFeatures(templateName) {
 }
 
 function generateScriptsDocs(templateName, pkg = null) {
-  const isNode = !templateName.startsWith("deno-");
-  const isVike = templateName.startsWith("vike-");
-  const isSSR = templateName.includes("-ssr");
-  const section = isNode ? "Scripts" : "Tasks";
+  const isVike = templateName.startsWith("vike-") || templateName === "vike";
+  const isSSR = templateName === "ssr" || templateName.startsWith("ssr-");
+  const section = "Scripts";
 
-  const scriptsSource = isNode ? pkg?.scripts : pkg?.tasks;
-  const command = isNode ? "npm run" : "deno task";
+  const scriptsSource = pkg?.scripts;
+  const command = "npm run";
 
   const scripts = Object.entries(scriptsSource).map(([name, script]) => {
     switch (name) {
@@ -237,11 +210,9 @@ function generateDependenciesDocs(pkg = null) {
   return `### What's included\n\n${depsArray.join("\n")}`;
 }
 
-function generateResources(templateName, pkg = null) {
-  const isDeno = templateName.startsWith("deno-");
+function generateResources(pkg = null) {
   const deps = getResources(pkg);
   const depsArray = [
-    ...(isDeno ? [`* [deno](https://deno.com): The Official Website.`] : []),
     ...Object.values(deps).map((resource) => `* ${resource}`),
   ];
 
@@ -264,7 +235,7 @@ ${generateScriptsDocs(templateName, pkg)}
 
 ${generateDependenciesDocs(pkg)}
 
-${generateResources(templateName, pkg)}
+${generateResources(pkg)}
 `;
 
   await writeFile(

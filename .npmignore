@@ -8,7 +8,7 @@ template-experimental
 create-readmes.js
 /template-*/dist
 /template-*/pnpm-lock.yaml
-/template-*/deno.lock
+/template-*/pnpm-workspace.yaml
 /template-*/bun.lockb
 /template-*/yarn.lock
 /template-*/package-lock.json
