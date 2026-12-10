@@ -1,7 +1,7 @@
 {
   "name": "vanjs-file-system-routing-ts",
-  "private": true,
   "version": "0.0.0",
+  "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,13 +10,13 @@
     "preview": "vite build && vite preview --port 5173",
     "serve": "vite serve dist/ --host --port 4173"
   },
-  "devDependencies": {
-    "vite": "^8.4.2"
-  },
   "dependencies": {
     "mini-van-plate": "^0.6.4",
     "vanjs-core": "^1.6.2",
     "vanjs-ext": "^0.6.4",
     "vite-plugin-vanjs": "^0.3.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
   }
 }

@@ -13,9 +13,6 @@ export const applyMeta = (pageContext) => {
   document.title = title;
   tags.forEach((tagName) => {
     const tag = document.head.querySelector(`meta[name="${tagName}"]`);
-    tag?.setAttribute(
-      "content",
-      tagName.endsWith("title") ? title : description,
-    );
+    tag?.setAttribute("content", tagName.endsWith("title") ? title : description);
   });
 };

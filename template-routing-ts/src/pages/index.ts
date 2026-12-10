@@ -10,11 +10,5 @@ export const Page = () => {
   Title("VanJS + Vite Homepage");
   Meta({ name: "description", content: "Home description" });
 
-  return [
-    div(
-      h1("Hello VanJS!"),
-      p("This is the homepage."),
-      Counter(),
-    ),
-  ];
+  return [div(h1("Hello VanJS!"), p("This is the homepage."), Counter())];
 };

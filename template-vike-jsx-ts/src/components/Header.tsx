@@ -16,7 +16,9 @@ export const Nav = () => {
         tabindex="0"
       >
         <li>
-          <A class="aria-[current=page]:text-primary" href="/">Home</A>
+          <A class="aria-[current=page]:text-primary" href="/">
+            Home
+          </A>
         </li>
         <li>
           <A class="aria-[current=page]:text-primary" href="/about">
@@ -44,10 +46,7 @@ export const Header = () => {
         <span class="sr-only">My VanJS App</span>
       </A>
       <Nav />
-      <a
-        class="btn btn-ghost btn-square ml-auto"
-        href="https://github.com/thednp/create-vanjs"
-      >
+      <a class="btn btn-ghost btn-square ml-auto" href="https://github.com/thednp/create-vanjs">
         <span class="sr-only">Create VanJS project on Github</span>
         <Github />
       </a>

@@ -39,9 +39,7 @@ export const Page = () => {
                     </div>
                   </td>
                   <td>
-                    <span class="badge badge-ghost badge-sm">
-                      {article.category}
-                    </span>
+                    <span class="badge badge-ghost badge-sm">{article.category}</span>
                   </td>
                   <td>{article.author}</td>
                   <th>

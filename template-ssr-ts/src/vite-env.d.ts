@@ -18,9 +18,7 @@ declare module "@/api" {
     { id: number; title: string; category: string; author: string }[]
   >;
 
-  export function getCategories(): Promise<
-    { id: number; title: string; author: string }[]
-  >;
+  export function getCategories(): Promise<{ id: number; title: string; author: string }[]>;
 
   export function getUsers(): Promise<
     {

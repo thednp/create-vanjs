@@ -50,16 +50,12 @@ export const Page = () => {
                   <td>
                     <div class="flex items-center gap-3">
                       <div>
-                        <div class="font-bold">
-                          {article.title}
-                        </div>
+                        <div class="font-bold">{article.title}</div>
                       </div>
                     </div>
                   </td>
                   <td>
-                    <span class="badge badge-ghost badge-sm">
-                      {article.category}
-                    </span>
+                    <span class="badge badge-ghost badge-sm">{article.category}</span>
                   </td>
                   <td>{article.author}</td>
                   <th>

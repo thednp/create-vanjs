@@ -1,22 +1,14 @@
 import van from "vanjs-core";
-import {
-  ChildDom,
-  Props,
-  PropsWithKnownKeys,
-  PropValueOrDerived,
-} from "vanjs-core";
+import { ChildDom, Props, PropsWithKnownKeys, PropValueOrDerived } from "vanjs-core";
 import { Moon, Sun, SunMoon } from "vanjs-lucide";
 import { persistentState } from "../../util/persistentState";
 
 const isClient = () => typeof window !== "undefined";
 
-type ChangeEvent<T extends EventTarget & Element = HTMLInputElement> =
-  & InputEvent
-  & { target: T };
+type ChangeEvent<T extends EventTarget & Element = HTMLInputElement> = InputEvent & { target: T };
 
-const mediaTarget = isClient() && globalThis
-  ? globalThis.matchMedia("(prefers-color-scheme: dark)")
-  : undefined;
+const mediaTarget =
+  isClient() && globalThis ? globalThis.matchMedia("(prefers-color-scheme: dark)") : undefined;
 
 const getSystemTheme = () => {
   if (isClient() && globalThis && "matchMedia" in globalThis) {
@@ -27,31 +19,24 @@ const getSystemTheme = () => {
 };
 
 type Theme = "dark" | "light" | "system";
-type ThemeControllerProps =
-  & Props
+type ThemeControllerProps = Props &
   // & { theme: State<Theme> }
-  & Record<string, PropValueOrDerived>
-  & PropsWithKnownKeys<HTMLFormElement>;
+  Record<string, PropValueOrDerived> &
+  PropsWithKnownKeys<HTMLFormElement>;
 
 // create a persisten state of the system theme
 const currentTheme = persistentState<Theme>("ui-theme", "system");
 const systemTheme = van.state<Theme>(getSystemTheme());
 
-export const ThemeController = (
-  { ...rest }: ThemeControllerProps,
-  ...children: ChildDom[]
-) => {
+export const ThemeController = ({ ...rest }: ThemeControllerProps, ...children: ChildDom[]) => {
   const props = Object.fromEntries(
-    Object.entries(rest).filter(([_, val]) => val !== undefined),
+    Object.entries(rest).filter(([, val]) => val !== undefined),
   ) as ThemeControllerProps;
 
   const { form } = van.tags;
 
   // the controller form
-  const controllerForm = form(
-    props,
-    ...children,
-  );
+  const controllerForm = form(props, ...children);
 
   /**
    * @param {MediaQueryListEvent} event
@@ -64,9 +49,7 @@ export const ThemeController = (
   // Fix 1: resolve actual theme for data-theme attribute
   van.derive(() => {
     if (!isClient()) return;
-    const resolved = currentTheme.val === "system"
-      ? systemTheme.val
-      : currentTheme.val;
+    const resolved = currentTheme.val === "system" ? systemTheme.val : currentTheme.val;
     document.documentElement.setAttribute("data-theme", resolved);
   });
 
@@ -79,12 +62,10 @@ export const ThemeController = (
   return controllerForm;
 };
 
-export const ThemeToggle = (
-  initialProps: Omit<ThemeControllerProps, "theme">,
-) => {
+export const ThemeToggle = (initialProps: Omit<ThemeControllerProps, "theme">) => {
   const { input, label, span, button } = van.tags;
   const props = Object.fromEntries(
-    Object.entries(initialProps).filter(([_, val]) => val !== undefined),
+    Object.entries(initialProps).filter(([, val]) => val !== undefined),
   ) as ThemeControllerProps;
   const themes: Theme[] = ["light", "dark", "system"];
 
@@ -164,24 +145,19 @@ export const ThemeDropdown = (props: Omit<ThemeControllerProps, "theme">) => {
           if (theme === "light") return Sun({ class: "h-6 w-6" });
           return SunMoon({ class: "h-6 w-6" });
         },
-        span(
-          { class: "sr-only" },
-          "Theme",
-        ),
+        span({ class: "sr-only" }, "Theme"),
       ),
       ul(
         {
           tabindex: "0",
-          class:
-            "dropdown-content bg-base-300 rounded-box z-1 w-52 p-2 shadow-2xl",
+          class: "dropdown-content bg-base-300 rounded-box z-1 w-52 p-2 shadow-2xl",
         },
         li(
           input({
             type: "radio",
             name: "theme-dropdown",
             onchange: onSelect,
-            class:
-              "theme-controller btn btn-sm btn-block btn-ghost justify-start",
+            class: "theme-controller btn btn-sm btn-block btn-ghost justify-start",
             "aria-label": "Light",
             checked: () => currentTheme.val === "light",
             value: "light",
@@ -192,8 +168,7 @@ export const ThemeDropdown = (props: Omit<ThemeControllerProps, "theme">) => {
             type: "radio",
             name: "theme-dropdown",
             onchange: onSelect,
-            class:
-              "theme-controller btn btn-sm btn-block btn-ghost justify-start",
+            class: "theme-controller btn btn-sm btn-block btn-ghost justify-start",
             "aria-label": "Dark",
             checked: () => currentTheme.val === "dark",
             value: "dark",
@@ -204,8 +179,7 @@ export const ThemeDropdown = (props: Omit<ThemeControllerProps, "theme">) => {
             type: "radio",
             name: "theme-dropdown",
             onchange: onSelect,
-            class:
-              "theme-controller btn btn-sm btn-block btn-ghost justify-start",
+            class: "theme-controller btn btn-sm btn-block btn-ghost justify-start",
             "aria-label": "System",
             checked: () => currentTheme.val === "system",
             value: "system",

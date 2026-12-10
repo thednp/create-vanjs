@@ -34,10 +34,7 @@ export const Page = () => {
               div({ class: "stat-value" }, data?.monthlySales || "--"),
               div(
                 { class: "stat-actions" },
-                A(
-                  { class: "btn btn-xs", href: "/admin/not-found" },
-                  "Not found",
-                ),
+                A({ class: "btn btn-xs", href: "/admin/not-found" }, "Not found"),
               ),
             ),
             div(
@@ -59,19 +56,13 @@ export const Page = () => {
               { class: "stat" },
               div({ class: "stat-title" }, "Monthly Views"),
               div({ class: "stat-value" }, data?.monthlyViews || "--"),
-              div(
-                { class: "stat-actions" },
-                button({ class: "btn btn-xs" }, "Analytics"),
-              ),
+              div({ class: "stat-actions" }, button({ class: "btn btn-xs" }, "Analytics")),
             ),
             div(
               { class: "stat" },
               div({ class: "stat-title" }, "Today's Views"),
               div({ class: "stat-value" }, data?.todayViews || "--"),
-              div(
-                { class: "stat-actions" },
-                button({ class: "btn btn-xs" }, "Estaimated"),
-              ),
+              div({ class: "stat-actions" }, button({ class: "btn btn-xs" }, "Estaimated")),
             ),
           ),
         ),

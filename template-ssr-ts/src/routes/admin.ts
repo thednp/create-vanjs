@@ -58,10 +58,7 @@ export const Layout = (props?: { children?: ChildDom[] }) => {
         class: "drawer-toggle",
         onchange: onOpenChange,
       }),
-      div(
-        { class: "drawer-content px-4", inert: open },
-        ...(props?.children || []),
-      ),
+      div({ class: "drawer-content px-4", inert: open }, ...(props?.children || [])),
       div(
         {
           class: "drawer-side z-40",
@@ -76,8 +73,7 @@ export const Layout = (props?: { children?: ChildDom[] }) => {
           { class: "bg-base-200 min-h-screen w-80" },
           div(
             {
-              class:
-                "navbar sticky top-0 z-20 pb-0 pt-4 px-4 backdrop-blur-md font-bold",
+              class: "navbar sticky top-0 z-20 pb-0 pt-4 px-4 backdrop-blur-md font-bold",
             },
             "Admin navigation",
           ),
@@ -87,8 +83,7 @@ export const Layout = (props?: { children?: ChildDom[] }) => {
               A(
                 {
                   href: "/admin",
-                  class:
-                    "aria-[current=page]:bg-primary aria-[current=page]:text-primary-content",
+                  class: "aria-[current=page]:bg-primary aria-[current=page]:text-primary-content",
                 },
                 span("Dashboard"),
               ),
@@ -97,24 +92,21 @@ export const Layout = (props?: { children?: ChildDom[] }) => {
               A(
                 {
                   href: "/admin/articles",
-                  class:
-                    "aria-[current=page]:bg-primary aria-[current=page]:text-primary-content",
+                  class: "aria-[current=page]:bg-primary aria-[current=page]:text-primary-content",
                 },
                 span("Articles"),
               ),
               A(
                 {
                   href: "/admin/categories",
-                  class:
-                    "aria-[current=page]:bg-primary aria-[current=page]:text-primary-content",
+                  class: "aria-[current=page]:bg-primary aria-[current=page]:text-primary-content",
                 },
                 span("Categories"),
               ),
               A(
                 {
                   href: "/admin/users",
-                  class:
-                    "aria-[current=page]:bg-primary aria-[current=page]:text-primary-content",
+                  class: "aria-[current=page]:bg-primary aria-[current=page]:text-primary-content",
                 },
                 span("Users"),
               ),

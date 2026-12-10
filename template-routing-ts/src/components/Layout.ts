@@ -6,10 +6,7 @@ type LayoutProps = {
 };
 
 const Layout = ({ children }: LayoutProps) => {
-  return [
-    Nav(),
-    ...children,
-  ];
+  return [Nav(), ...children];
 };
 
 export default Layout;

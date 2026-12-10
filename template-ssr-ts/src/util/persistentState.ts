@@ -9,7 +9,7 @@ export const getStoredValue = (key: string) => {
   try {
     const raw = localStorage.getItem(key) || "";
     if (raw.length) return JSON.parse(raw);
-  } catch (_e) {
+  } catch {
     return null;
   }
 };
@@ -24,10 +24,7 @@ export const setStoredValue = (key: string, newValue: StateValues) => {
   localStorage.setItem(key, JSON.stringify(newValue));
 };
 
-export const persistentState = <T extends StateValues>(
-  key: string,
-  defaultValue: T,
-) => {
+export const persistentState = <T extends StateValues>(key: string, defaultValue: T) => {
   const initialValue = getStoredValue(key) || defaultValue;
   const stateValue = van.state<T>(initialValue);
 

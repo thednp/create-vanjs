@@ -9,9 +9,7 @@ import { Header } from "../components/Header";
 import { setPageContext } from "./usePageContext";
 import { applyMeta } from "../util/applyMeta";
 
-const onRenderClient = async (
-  pageContext: PageContextClient,
-) => {
+const onRenderClient = async (pageContext: PageContextClient) => {
   const { Page } = pageContext;
   const main = document.getElementById("main") as HTMLElement;
   const header = document.getElementById("app-header") as HTMLElement;

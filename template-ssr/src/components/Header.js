@@ -22,20 +22,12 @@ export const Nav = () => {
           "dropdown-content menu w-48 my-2 md:my-auto bg-base-200 rounded md:bg-transparent md:w-auto md:flex! md:relative! md:menu-horizontal md:opacity-100! md:scale-100!",
         tabindex: "0",
       },
-      li(
-        A({ class: "aria-[current=page]:text-primary", href: "/" }, "Home"),
-      ),
-      li(
-        A(
-          { class: "aria-[current=page]:text-primary", href: "/about" },
-          "About",
-        ),
-      ),
+      li(A({ class: "aria-[current=page]:text-primary", href: "/" }, "Home")),
+      li(A({ class: "aria-[current=page]:text-primary", href: "/about" }, "About")),
       li(
         A(
           {
-            class:
-              "aria-[current=page]:text-primary aria-[current=location]:text-primary",
+            class: "aria-[current=page]:text-primary aria-[current=location]:text-primary",
             href: "/admin",
           },
           "Admin",

@@ -58,8 +58,8 @@ npm create vanjs@latest my-vanjs-app -- --template base
 
 Currently supported template presets include:
 
-| Template             | Try online                                                                                                   |
-| -------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Template        | Try online                                                                                              |
+| --------------- | ------------------------------------------------------------------------------------------------------- |
 | `base`          | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-base)          |
 | `base-ts`       | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-base-ts)       |
 | `routing`       | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-routing)       |
@@ -72,10 +72,10 @@ Currently supported template presets include:
 | `ssr-ts`        | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-ssr-ts)        |
 | `ssr-jsx`       | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-ssr-jsx)       |
 | `ssr-jsx-ts`    | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-ssr-jsx-ts)    |
-| `vike`               | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-vike)               |
-| `vike-ts`            | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-vike-ts)            |
-| `vike-jsx`           | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-vike-jsx)           |
-| `vike-jsx-ts`        | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-vike-jsx-ts)        |
+| `vike`          | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-vike)          |
+| `vike-ts`       | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-vike-ts)       |
+| `vike-jsx`      | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-vike-jsx)      |
+| `vike-jsx-ts`   | [StackBlitz](https://stackblitz.com/fork/github/thednp/create-vanjs/tree/master/template-vike-jsx-ts)   |
 
 ### Community Templates
 

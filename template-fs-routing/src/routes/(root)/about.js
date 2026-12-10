@@ -11,10 +11,7 @@ export const Page = () => {
     div(
       h1("About"),
       p("This is the about page"),
-      button(
-        { onclick: () => navigate("/not-found") },
-        "Not found",
-      ),
+      button({ onclick: () => navigate("/not-found") }, "Not found"),
     ),
   ];
 };

@@ -18,10 +18,7 @@ const setStoredValue = (key, newValue) => {
   localStorage.setItem(key, JSON.stringify(newValue));
 };
 
-export const persistentState = (
-  key,
-  defaultValue,
-) => {
+export const persistentState = (key, defaultValue) => {
   const initialValue = getStoredValue(key) || defaultValue;
   const stateValue = van.state(initialValue);
 

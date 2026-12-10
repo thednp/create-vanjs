@@ -8,27 +8,21 @@ import { Header } from "../components/Header";
 import { setPageContext } from "./usePageContext";
 import { applyMeta } from "../util/applyMeta";
 
-const onRenderClient = async (
-  pageContext,
-) => {
+const onRenderClient = async (pageContext) => {
   const { Page } = pageContext;
   const main = document.getElementById("main");
   const header = document.getElementById("app-header");
   // const footer = document.getElementById("app-footer");
   const App = () => {
     setPageContext(pageContext);
-    return (
-      pageContext.pageId?.includes("/admin")
-        ? (
-          <LayoutAdmin pageContext={pageContext}>
-            <Page />
-          </LayoutAdmin>
-        )
-        : (
-          <Layout pageContext={pageContext}>
-            <Page />
-          </Layout>
-        )
+    return pageContext.pageId?.includes("/admin") ? (
+      <LayoutAdmin pageContext={pageContext}>
+        <Page />
+      </LayoutAdmin>
+    ) : (
+      <Layout pageContext={pageContext}>
+        <Page />
+      </Layout>
     );
   };
 

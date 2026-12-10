@@ -13,17 +13,15 @@ const onRenderHtml = async (pageContext) => {
   setPageContext(pageContext);
 
   const main = await renderToString(
-    pageContext.pageId?.includes("/admin")
-      ? (
-        <LayoutAdmin pageContext={pageContext}>
-          <Page />
-        </LayoutAdmin>
-      )
-      : (
-        <Layout pageContext={pageContext}>
-          <Page />
-        </Layout>
-      ),
+    pageContext.pageId?.includes("/admin") ? (
+      <LayoutAdmin pageContext={pageContext}>
+        <Page />
+      </LayoutAdmin>
+    ) : (
+      <Layout pageContext={pageContext}>
+        <Page />
+      </Layout>
+    ),
   );
   const header = await renderToString(<Header />);
   const footer = await renderToString(<Footer />);

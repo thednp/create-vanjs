@@ -12,7 +12,9 @@ export const Page = () => {
           <span class="font-bold">404</span> / Page Not Found
         </h1>
         <p class="mb-4">This is the about page</p>{" "}
-        <A href="/" class="btn">Go Home</A>
+        <A href="/" class="btn">
+          Go Home
+        </A>
       </div>
     </div>,
   ];

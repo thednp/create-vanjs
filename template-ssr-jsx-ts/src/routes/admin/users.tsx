@@ -54,10 +54,7 @@ export const Page = () => {
                     <div class="flex items-center gap-3">
                       <div class="avatar">
                         <div class="mask mask-squircle h-12 w-12">
-                          <img
-                            src={user.avatar}
-                            alt={user.name}
-                          />
+                          <img src={user.avatar} alt={user.name} />
                         </div>
                       </div>
                       <div>
@@ -69,9 +66,7 @@ export const Page = () => {
                   <td>
                     {user.company}
                     <br />
-                    <span class="badge badge-ghost badge-sm">
-                      {user.job}
-                    </span>
+                    <span class="badge badge-ghost badge-sm">{user.job}</span>
                   </td>
                   <td>{user.color}</td>
                   <th>

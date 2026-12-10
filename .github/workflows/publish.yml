@@ -15,11 +15,6 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 26 # Or 'lts/*'
-
       # Sets up Vite+, the Node.js runtime, the package manager and the
       # dependency cache; `vp install` runs as part of the setup.
       - name: Vite+ Setup
@@ -29,8 +24,8 @@ jobs:
           cache: true
           run-install: '{"args":["--frozen-lockfile"]}'
 
-      - name: Test
-        run: vpr test
+      - name: Type check
+        run: vp check
 
       - name: Publish to npm
         run: vp pm publish --provenance --access public --no-git-checks # --access public for new/public packages

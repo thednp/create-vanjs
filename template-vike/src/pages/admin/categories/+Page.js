@@ -5,35 +5,17 @@ export const Page = () => {
   const pc = usePageContext();
   const categories = pc.data;
 
-  const {
-    h1,
-    button,
-    div,
-    input,
-    label,
-    span,
-    table,
-    tbody,
-    td,
-    tfoot,
-    th,
-    thead,
-    tr,
-  } = van.tags;
+  const { h1, button, div, input, label, span, table, tbody, td, tfoot, th, thead, tr } = van.tags;
 
-  const rows = categories?.map((cat) =>
-    tr(
-      th(label(input({ type: "checkbox", class: "checkbox" }))),
-      td(
-        div(
-          { class: "flex items-center gap-3" },
-          div(div({ class: "font-bold" }, cat.title)),
-        ),
+  const rows =
+    categories?.map((cat) =>
+      tr(
+        th(label(input({ type: "checkbox", class: "checkbox" }))),
+        td(div({ class: "flex items-center gap-3" }, div(div({ class: "font-bold" }, cat.title)))),
+        td(span({ class: "badge badge-ghost badge-sm" }, cat.author)),
+        th(button({ class: "btn btn-ghost btn-xs" }, "details")),
       ),
-      td(span({ class: "badge badge-ghost badge-sm" }, cat.author)),
-      th(button({ class: "btn btn-ghost btn-xs" }, "details")),
-    )
-  ) ?? [];
+    ) ?? [];
 
   return div(
     { class: "h-screen" },
@@ -53,14 +35,7 @@ export const Page = () => {
             ),
           ),
           tbody(...rows),
-          tfoot(
-            tr(
-              th(),
-              th("Title"),
-              th("Author"),
-              th("Details"),
-            ),
-          ),
+          tfoot(tr(th(), th("Title"), th("Author"), th("Details"))),
         ),
       ),
     ),

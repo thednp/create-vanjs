@@ -43,7 +43,9 @@ export const Page = () => {
                   <button type="button" class="btn btn-xs btn-success">
                     Cashflow
                   </button>
-                  <button type="button" class="btn btn-xs">Trends</button>
+                  <button type="button" class="btn btn-xs">
+                    Trends
+                  </button>
                 </div>
               </div>
             </div>
@@ -52,14 +54,18 @@ export const Page = () => {
                 <div class="stat-title">Monthly Views</div>
                 <div class="stat-value">{data?.monthlyViews || "--"}</div>
                 <div class="stat-actions">
-                  <button type="button" class="btn btn-xs">Analytics</button>
+                  <button type="button" class="btn btn-xs">
+                    Analytics
+                  </button>
                 </div>
               </div>
               <div class="stat">
                 <div class="stat-title">Today's Views</div>
                 <div class="stat-value">{data?.todayViews || "--"}</div>
                 <div class="stat-actions">
-                  <button type="button" class="btn btn-xs">Estaimated</button>
+                  <button type="button" class="btn btn-xs">
+                    Estaimated
+                  </button>
                 </div>
               </div>
             </div>

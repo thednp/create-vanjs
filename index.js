@@ -9,12 +9,7 @@ import minimist from "minimist";
 import * as prompts from "@clack/prompts";
 import colors from "picocolors";
 
-const {
-  blue,
-  cyan,
-  green,
-  yellow,
-} = colors;
+const { blue, cyan, green, yellow } = colors;
 
 const argv = minimist(process.argv.slice(2), { string: ["_"] });
 
@@ -172,11 +167,10 @@ const ALL_TEMPLATES = [
   },
 ];
 
-const TEMPLATES = ALL_TEMPLATES.map((f) => f.variants.map((v) => v.name))
-  .reduce(
-    (a, b) => a.concat(b),
-    [],
-  );
+const TEMPLATES = ALL_TEMPLATES.map((f) => f.variants.map((v) => v.name)).reduce(
+  (a, b) => a.concat(b),
+  [],
+);
 
 const renameFiles = {
   _gitignore: ".gitignore",
@@ -185,9 +179,7 @@ const renameFiles = {
 const defaultTargetDir = "vanjs-project";
 
 async function init() {
-  const argTargetDir = argv._[0]
-    ? formatTargetDir(String(argv._[0]))
-    : undefined;
+  const argTargetDir = argv._[0] ? formatTargetDir(String(argv._[0])) : undefined;
   const argTemplate = argv.template;
   const argOverwrite = argv.overwrite;
 
@@ -214,26 +206,27 @@ async function init() {
 
   // 2. Handle directory if exist and not empty
   if (fs.existsSync(targetDir) && !isEmpty(targetDir)) {
-    const overwrite = argOverwrite ? "yes" : await prompts.select({
-      message: (targetDir === "."
-        ? "Current directory"
-        : `Target directory "${targetDir}"`) +
-        ` is not empty. Please choose how to proceed:`,
-      options: [
-        {
-          label: "Cancel operation",
-          value: "no",
-        },
-        {
-          label: "Remove existing files and continue",
-          value: "yes",
-        },
-        {
-          label: "Ignore files and continue",
-          value: "ignore",
-        },
-      ],
-    });
+    const overwrite = argOverwrite
+      ? "yes"
+      : await prompts.select({
+          message:
+            (targetDir === "." ? "Current directory" : `Target directory "${targetDir}"`) +
+            ` is not empty. Please choose how to proceed:`,
+          options: [
+            {
+              label: "Cancel operation",
+              value: "no",
+            },
+            {
+              label: "Remove existing files and continue",
+              value: "yes",
+            },
+            {
+              label: "Ignore files and continue",
+              value: "ignore",
+            },
+          ],
+        });
     if (prompts.isCancel(overwrite)) return cancel();
     switch (overwrite) {
       case "yes":
@@ -289,10 +282,7 @@ async function init() {
       options: tplStack.variants.map((variant) => {
         const variantColor = variant.color;
         const command = variant.customCommand
-          ? getFullCustomCommand(variant.customCommand, pkgInfo).replace(
-            / TARGET_DIR$/,
-            "",
-          )
+          ? getFullCustomCommand(variant.customCommand, pkgInfo).replace(/ TARGET_DIR$/, "")
           : undefined;
         return {
           label: variantColor(variant.display || variant.name),
@@ -312,17 +302,14 @@ async function init() {
   const pkgManager = pkgInfo ? pkgInfo.name : "npm";
 
   const { customCommand } =
-    ALL_TEMPLATES.flatMap((f) => f.variants).find((v) => v.name === template) ??
-      {};
+    ALL_TEMPLATES.flatMap((f) => f.variants).find((v) => v.name === template) ?? {};
 
   if (customCommand) {
     const fullCustomCommand = getFullCustomCommand(customCommand, pkgInfo);
 
     const [command, ...args] = fullCustomCommand.split(" ");
     // we replace TARGET_DIR here because targetDir may include a space
-    const replacedArgs = args.map((arg) =>
-      arg.replace("TARGET_DIR", () => targetDir)
-    );
+    const replacedArgs = args.map((arg) => arg.replace("TARGET_DIR", () => targetDir));
     const { status } = spawnSync(command, replacedArgs, {
       stdio: "inherit",
     });
@@ -331,11 +318,7 @@ async function init() {
 
   prompts.log.step(`Scaffolding project in ${root}...`);
 
-  const templateDir = path.resolve(
-    fileURLToPath(import.meta.url),
-    "..",
-    `template-${template}`,
-  );
+  const templateDir = path.resolve(fileURLToPath(import.meta.url), "..", `template-${template}`);
 
   const write = (file, content) => {
     const targetPath = path.join(root, renameFiles[file] ?? file);
@@ -347,17 +330,13 @@ async function init() {
   };
 
   const files = fs.readdirSync(templateDir);
-  for (
-    const file of files.filter((f) =>
-      f !== "package.json" && f !== "node_modules" && f !== "dist"
-    )
-  ) {
+  for (const file of files.filter(
+    (f) => f !== "package.json" && f !== "node_modules" && f !== "dist",
+  )) {
     write(file);
   }
 
-  const pkg = JSON.parse(
-    fs.readFileSync(path.join(templateDir, `package.json`), "utf-8"),
-  );
+  const pkg = JSON.parse(fs.readFileSync(path.join(templateDir, `package.json`), "utf-8"));
 
   pkg.name = packageName;
   let packageJSON = JSON.stringify(pkg, null, 2);
@@ -371,9 +350,7 @@ async function init() {
   const cdProjectName = path.relative(cwd, root);
   doneMessage += `Done. Now run:\n`;
   if (root !== cwd) {
-    doneMessage += `\n  cd ${
-      cdProjectName.includes(" ") ? `"${cdProjectName}"` : cdProjectName
-    }`;
+    doneMessage += `\n  cd ${cdProjectName.includes(" ") ? `"${cdProjectName}"` : cdProjectName}`;
   }
   switch (pkgManager) {
     case "yarn":
@@ -398,8 +375,9 @@ function copy(src, dest) {
     copyDir(src, dest);
   } else {
     if (
-      !["pnpm-lock", "pnpm-workspace.yaml", "bun.lockb", "yarn.lock", "package-lock"]
-        .some((str) => src.includes(str))
+      !["pnpm-lock", "pnpm-workspace.yaml", "bun.lockb", "yarn.lock", "package-lock"].some((str) =>
+        src.includes(str),
+      )
     ) {
       fs.copyFileSync(src, dest);
     }
@@ -407,9 +385,7 @@ function copy(src, dest) {
 }
 
 function isValidPackageName(projectName) {
-  return /^(?:@[a-z\d\-*~][a-z\d\-*._~]*\/)?[a-z\d\-~][a-z\d\-._~]*$/.test(
-    projectName,
-  );
+  return /^(?:@[a-z\d\-*~][a-z\d\-*._~]*\/)?[a-z\d\-~][a-z\d\-._~]*$/.test(projectName);
 }
 
 function toValidPackageName(projectName) {

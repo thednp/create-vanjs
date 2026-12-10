@@ -12,7 +12,9 @@ export const Page = () => {
           <span class="font-bold">404</span> / Admin Page Not Found
         </h1>
         <p class="mb-4">This is the administrator error page</p>
-        <A href="/admin" class="btn">Dashboard</A>
+        <A href="/admin" class="btn">
+          Dashboard
+        </A>
       </div>
     </div>,
   ];

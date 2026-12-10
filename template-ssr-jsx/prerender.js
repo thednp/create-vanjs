@@ -23,8 +23,8 @@ const { render } = await import("./dist/server/entry-server.js");
 const routesFolder = fs.existsSync(toAbsolute("src/routes"))
   ? "src/routes"
   : fs.existsSync(toAbsolute("src/pages"))
-  ? "src/pages"
-  : null;
+    ? "src/pages"
+    : null;
 
 // Use default vite config
 const viteConfig = {
@@ -37,14 +37,15 @@ const pluginConfig = {
 
 const routesToPrerender = routesFolder
   ? (await getRoutes(viteConfig, pluginConfig))
-    .map((route) => route.path)
-    .map((file) => fileToRoute(file, toAbsolute(routesFolder)))
-    .filter((route, index, self) =>
-      // Remove duplicate routes
-      self.indexOf(route) === index &&
-      // Filter out layout files
-      !route.includes("(")
-    )
+      .map((route) => route.path)
+      .map((file) => fileToRoute(file, toAbsolute(routesFolder)))
+      .filter(
+        (route, index, self) =>
+          // Remove duplicate routes
+          self.indexOf(route) === index &&
+          // Filter out layout files
+          !route.includes("("),
+      )
   : ["/"];
 
 (async () => {
@@ -65,7 +66,7 @@ const routesToPrerender = routesFolder
       .replace(`<!-- app-footer -->`, rendered.footer)
       .replace(`<!-- app-main -->`, rendered.main)
       .replace(`<!-- preload -->`, rendered.preload)
-      .replace(/\n\s*(?=\<?)|\n|\t/g, "");
+      .replace(/\n\s*(?=<?)|\n|\t/g, "");
 
     // Handle route path to file path conversion
     let fileDir;

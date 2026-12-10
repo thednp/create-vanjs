@@ -10,11 +10,7 @@ export const Page = () => {
 
   return [
     div(
-      h1(
-        span("404"),
-        " / ",
-        "Page Not Found",
-      ),
+      h1(span("404"), " / ", "Page Not Found"),
       p("This is a sample 404 page."),
       A({ class: "btn", href: "/" }, "Go Home"),
     ),

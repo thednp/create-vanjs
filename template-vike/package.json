@@ -1,7 +1,7 @@
 {
   "name": "vanjs-vike",
-  "private": true,
   "version": "0.0.0",
+  "private": true,
   "type": "module",
   "scripts": {
     "dev": "vike dev --port 5173",

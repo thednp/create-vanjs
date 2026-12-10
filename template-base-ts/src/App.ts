@@ -25,9 +25,7 @@ export const App = () => {
         height: 96,
       }),
     ),
-    h1(
-      "Hello VanJS!",
-    ),
+    h1("Hello VanJS!"),
     div({ class: "card" }, Counter()),
     p({ class: "read-the-docs" }, "Click on the VanJS logo to learn more"),
   );

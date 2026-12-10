@@ -1,9 +1,5 @@
 // entry-server.js
-import {
-  getDataPreload,
-  renderPreloadLinks,
-  renderToString,
-} from "@vanjs/server";
+import { getDataPreload, renderPreloadLinks, renderToString } from "@vanjs/server";
 import { setRouterState } from "@vanjs/router";
 import { Head } from "@vanjs/meta";
 import { App } from "./App";
@@ -20,9 +16,7 @@ export async function render(url, manifest) {
 
   // allow code splitting for multiple pages
   // by disabling the preloading of page components
-  const manifestFiles = Object.keys(manifest).filter((file) =>
-    file !== undefined
-  );
+  const manifestFiles = Object.keys(manifest).filter((file) => file !== undefined);
   const preloadLinks = renderPreloadLinks(manifestFiles, manifest);
   const preload = getDataPreload();
 

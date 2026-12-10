@@ -9,9 +9,7 @@ import { Header } from "../components/Header";
 import { setPageContext } from "./usePageContext";
 import { applyMeta } from "../util/applyMeta";
 
-const onRenderClient = async (
-  pageContext: PageContextCLIENT,
-) => {
+const onRenderClient = async (pageContext: PageContextCLIENT) => {
   const { Page } = pageContext;
   const main = document.getElementById("main") as HTMLElement;
   const header = document.getElementById("app-header") as HTMLElement;
@@ -19,18 +17,14 @@ const onRenderClient = async (
   // const footer = document.getElementById("app-footer") as HTMLElement;
   const App = () => {
     setPageContext(pageContext);
-    return (
-      pageContext.pageId?.includes("/admin")
-        ? (
-          <LayoutAdmin pageContext={pageContext}>
-            <Page />
-          </LayoutAdmin>
-        )
-        : (
-          <Layout pageContext={pageContext}>
-            <Page />
-          </Layout>
-        )
+    return pageContext.pageId?.includes("/admin") ? (
+      <LayoutAdmin pageContext={pageContext}>
+        <Page />
+      </LayoutAdmin>
+    ) : (
+      <Layout pageContext={pageContext}>
+        <Page />
+      </Layout>
     );
   };
 

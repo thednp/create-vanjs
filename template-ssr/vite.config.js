@@ -27,10 +27,5 @@ export function isomorphicApi() {
 }
 
 export default defineConfig({
-  plugins: [
-    isomorphicApi(),
-    vanjs(),
-    vanSVG(),
-    tailwind(),
-  ],
+  plugins: [isomorphicApi(), vanjs(), vanSVG(), tailwind()],
 });

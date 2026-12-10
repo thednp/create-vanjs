@@ -1,7 +1,10 @@
 @import "tailwindcss";
 @plugin "daisyui/index.js" {
   logs: false;
-  themes: light, dark --default --prefersdark, system;
+  themes:
+    light,
+    dark --default --prefersdark,
+    system;
 }
 @plugin "daisyui/theme" {
   name: "light";

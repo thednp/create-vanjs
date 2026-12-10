@@ -25,7 +25,9 @@ export const Page = () => {
         <button type="button" class="btn mr-2" onClick={() => navigate("/")}>
           Go home
         </button>
-        <A href="/not-found" class="btn">Not found</A>
+        <A href="/not-found" class="btn">
+          Not found
+        </A>
       </div>
     </div>,
   ];

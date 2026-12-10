@@ -49,24 +49,14 @@ async function run(cmd, args, options = {}, timeoutMs = 60_000) {
 
     const timer = setTimeout(() => {
       proc.kill("SIGTERM");
-      reject(
-        new Error(
-          `Command timed out after ${timeoutMs}ms: ${cmd} ${args.join(" ")}`,
-        ),
-      );
+      reject(new Error(`Command timed out after ${timeoutMs}ms: ${cmd} ${args.join(" ")}`));
     }, timeoutMs);
 
     proc.on("close", (code) => {
       clearTimeout(timer);
       if (code === 0) resolve(stdout);
       else {
-        reject(
-          new Error(
-            `Command failed with code ${code}: ${cmd} ${
-              args.join(" ")
-            }\n${stderr}`,
-          ),
-        );
+        reject(new Error(`Command failed with code ${code}: ${cmd} ${args.join(" ")}\n${stderr}`));
       }
     });
     proc.on("error", (err) => {
@@ -81,12 +71,7 @@ async function waitForPort(port, timeoutMs = 15_000) {
   while (Date.now() - start < timeoutMs) {
     try {
       const res = await fetch(`http://localhost:${port}`);
-      if (
-        res.ok ||
-        res.status === 301 ||
-        res.status === 302 ||
-        res.status === 404
-      ) {
+      if (res.ok || res.status === 301 || res.status === 302 || res.status === 404) {
         return true;
       }
     } catch {
@@ -114,10 +99,7 @@ async function killProcessTree(proc, exited) {
   if (exited) {
     // Return as soon as the process actually exits; only wait out the
     // grace period when SIGTERM is ignored, then escalate to SIGKILL.
-    const done = await Promise.race([
-      exited.then(() => true),
-      delay(1500).then(() => false),
-    ]);
+    const done = await Promise.race([exited.then(() => true), delay(1500).then(() => false)]);
     if (done) return;
   } else {
     await delay(1500);
@@ -155,9 +137,7 @@ function isPortListening(port) {
 // its process group is reliable, and skips the `pnpm run` deps check.
 // Dependencies are already installed by the explicit install step above.
 async function spawnDevServer(templatePath) {
-  const pkg = JSON.parse(
-    await fs.readFile(path.join(templatePath, "package.json"), "utf-8"),
-  );
+  const pkg = JSON.parse(await fs.readFile(path.join(templatePath, "package.json"), "utf-8"));
   const devScript = pkg.scripts?.dev ?? "";
   const [bin, ...args] = devScript.trim().split(/\s+/).filter(Boolean);
   if (!bin) throw new Error("Template has no dev script");
@@ -172,7 +152,12 @@ async function spawnDevServer(templatePath) {
     if (entry && !/\.[a-z]+$/i.test(entry)) {
       for (const ext of [".js", ".mjs"]) {
         const candidate = path.join(templatePath, entry + ext);
-        if (await fs.stat(candidate).then(() => true).catch(() => false)) {
+        if (
+          await fs
+            .stat(candidate)
+            .then(() => true)
+            .catch(() => false)
+        ) {
           entry += ext;
           break;
         }
@@ -216,8 +201,7 @@ for (const template of templates) {
 
     if (await isPortListening(PORT)) {
       throw new Error(
-        `Port ${PORT} is already in use before starting ${template} ` +
-          `(leftover dev server?)`,
+        `Port ${PORT} is already in use before starting ${template} ` + `(leftover dev server?)`,
       );
     }
 
@@ -234,9 +218,7 @@ for (const template of templates) {
     await Promise.race([
       waitForPort(PORT, 15_000),
       exited.then((code) => {
-        throw new Error(
-          `Dev server exited early with code ${code}\n${stderr}`,
-        );
+        throw new Error(`Dev server exited early with code ${code}\n${stderr}`);
       }),
     ]);
 
@@ -244,9 +226,7 @@ for (const template of templates) {
 
     // check if still alive
     if (devProc.exitCode !== null) {
-      throw new Error(
-        `Dev server exited early with code ${devProc.exitCode}\n${stderr}`,
-      );
+      throw new Error(`Dev server exited early with code ${devProc.exitCode}\n${stderr}`);
     }
 
     await killProcessTree(devProc, exited);

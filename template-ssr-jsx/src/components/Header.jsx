@@ -46,10 +46,7 @@ export const Header = () => {
         <span class="sr-only">My VanJS App</span>
       </A>
       <Nav />
-      <a
-        class="btn btn-ghost btn-square ml-auto"
-        href="https://github.com/thednp/create-vanjs"
-      >
+      <a class="btn btn-ghost btn-square ml-auto" href="https://github.com/thednp/create-vanjs">
         <span class="sr-only">Create VanJS project on Github</span>
         <Github />
       </a>

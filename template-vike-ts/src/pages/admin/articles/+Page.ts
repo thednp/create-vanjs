@@ -6,36 +6,23 @@ export const Page = () => {
   const { data } = usePageContext();
   const articles = data as Article[];
 
-  const {
-    h1,
-    button,
-    div,
-    input,
-    label,
-    span,
-    table,
-    tbody,
-    td,
-    tfoot,
-    th,
-    thead,
-    tr,
-  } = van.tags;
+  const { h1, button, div, input, label, span, table, tbody, td, tfoot, th, thead, tr } = van.tags;
 
-  const rows = articles?.map((article) =>
-    tr(
-      th(label(input({ type: "checkbox", class: "checkbox" }))),
-      td(
-        div(
-          { class: "flex items-center gap-3" },
-          div(div({ class: "font-bold" }, article.title)),
+  const rows =
+    articles?.map((article) =>
+      tr(
+        th(label(input({ type: "checkbox", class: "checkbox" }))),
+        td(
+          div(
+            { class: "flex items-center gap-3" },
+            div(div({ class: "font-bold" }, article.title)),
+          ),
         ),
+        td(span({ class: "badge badge-ghost badge-sm" }, article.category)),
+        td(article.author),
+        th(button({ class: "btn btn-ghost btn-xs" }, "details")),
       ),
-      td(span({ class: "badge badge-ghost badge-sm" }, article.category)),
-      td(article.author),
-      th(button({ class: "btn btn-ghost btn-xs" }, "details")),
-    )
-  ) ?? [];
+    ) ?? [];
 
   return div(
     { class: "h-screen" },
@@ -56,15 +43,7 @@ export const Page = () => {
             ),
           ),
           tbody(...rows),
-          tfoot(
-            tr(
-              th(),
-              th("Title"),
-              th("Category"),
-              th("Author"),
-              th("Details"),
-            ),
-          ),
+          tfoot(tr(th(), th("Title"), th("Category"), th("Author"), th("Details"))),
         ),
       ),
     ),

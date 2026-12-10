@@ -20,23 +20,8 @@ export const route = {
 };
 
 export const Page = () => {
-  const {
-    h1,
-    br,
-    button,
-    div,
-    img,
-    input,
-    label,
-    span,
-    table,
-    tbody,
-    td,
-    tfoot,
-    th,
-    thead,
-    tr,
-  } = van.tags;
+  const { h1, br, button, div, img, input, label, span, table, tbody, td, tfoot, th, thead, tr } =
+    van.tags;
 
   const data = useRouteData<User[]>();
 
@@ -86,20 +71,14 @@ export const Page = () => {
                         ),
                       ),
                     ),
-                    td(
-                      user.company,
-                      br(),
-                      span({ class: "badge badge-ghost badge-sm" }, user.job),
-                    ),
+                    td(user.company, br(), span({ class: "badge badge-ghost badge-sm" }, user.job)),
                     td(user.color),
                     th(button({ class: "btn btn-ghost btn-xs" }, "details")),
-                  )
+                  ),
                 );
               })(),
             ),
-            tfoot(
-              tr(th(), th("Name"), th("Job"), th("Favorite Color"), th()),
-            ),
+            tfoot(tr(th(), th("Name"), th("Job"), th("Favorite Color"), th())),
           ),
         ),
       ),
