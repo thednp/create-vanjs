@@ -174,6 +174,23 @@ function generateScriptsDocs(templateName, pkg = null) {
   return `### ${section}\n\n${scripts.join("\n")}`;
 }
 
+function generateNavigationNote(templateDir) {
+  const templateName = templateDir.replace("template-", "");
+  const isVike = templateName.startsWith("vike");
+  if (!isVike) return "";
+
+  return `### Navigation
+
+For internal links, use the template's own \`A\` component from
+\`src/components/A\` instead of importing \`A\` from \`@vanjs/router\`.
+
+\`@vanjs/router\` handles clicks itself by calling \`event.preventDefault()\`.
+Vike 0.5+ intentionally skips link clicks that prevent the default browser
+navigation, so using \`@vanjs/router\`'s \`A\` in these Vike templates changes the
+URL without rendering the new page. The local \`src/components/A\` keeps links as
+normal anchors so Vike can handle client-side navigation.`;
+}
+
 function generateDependenciesDocs(pkg = null) {
   const deps = getDependencies(pkg);
   const depsArray = Object.entries(deps)
@@ -197,18 +214,18 @@ async function generateReadme(templateDir) {
   const description = DESCRIPTIONS[templateName];
   const features = generateFeatures(templateDir);
   const pkg = await getPackage(templateDir);
+  const sections = [
+    description,
+    features,
+    generateNavigationNote(templateDir),
+    generateScriptsDocs(templateName, pkg),
+    generateDependenciesDocs(pkg),
+    generateResources(pkg),
+  ].filter(Boolean);
 
   const content = `## ${templateName}
 
-${description}
-
-${features}
-
-${generateScriptsDocs(templateName, pkg)}
-
-${generateDependenciesDocs(pkg)}
-
-${generateResources(pkg)}
+${sections.join("\n\n")}
 `;
 
   await writeFile(join(__dirname, templateDir, "README.md"), content, "utf8");

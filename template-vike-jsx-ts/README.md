@@ -11,6 +11,17 @@ A fully-featured starter template for VanJS powered by Vike.
 - JSX Transformation
 - TypeScript Support
 
+### Navigation
+
+For internal links, use the template's own `A` component from
+`src/components/A` instead of importing `A` from `@vanjs/router`.
+
+`@vanjs/router` handles clicks itself by calling `event.preventDefault()`.
+Vike 0.5+ intentionally skips link clicks that prevent the default browser
+navigation, so using `@vanjs/router`'s `A` in these Vike templates changes the
+URL without rendering the new page. The local `src/components/A` keeps links as
+normal anchors so Vike can handle client-side navigation.
+
 ### Scripts
 
 - `npm run dev` - Start the development server
