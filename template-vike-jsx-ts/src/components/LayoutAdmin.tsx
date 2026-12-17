@@ -1,5 +1,5 @@
 import van from "vanjs-core";
-import { A } from "@vanjs/router";
+import { A } from "../components/A";
 import type { LayoutProps } from "../types/types";
 
 export const Layout = ({ children /*, pageContext */ }: LayoutProps) => {

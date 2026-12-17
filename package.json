@@ -1,6 +1,6 @@
 {
   "name": "create-vanjs",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "🍦 Quick tool for scaffolding your first VanJS project",
   "keywords": [
     "starter-template",
@@ -22,11 +22,12 @@
   },
   "files": [
     "index.js",
-    "template-*",
+    "template-*/**",
     "!template-*/dist",
     "!template-*/node_modules",
     "!template-*/package-lock.json",
     "!template-*/pnpm-lock.json",
+    "!template-*/pnpm-lock.yaml",
     "!template-*/pnpm-workspace.yaml",
     "!template-*/bun.lockb",
     "README.md",
@@ -50,8 +51,8 @@
     "picocolors": "^1.1.1"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
-    "vite-plus": "^1.10.0"
+    "@types/node": "^26.6.12",
+    "vite-plus": "^1.11.0"
   },
   "engines": {
     "node": ">=22.0.0"

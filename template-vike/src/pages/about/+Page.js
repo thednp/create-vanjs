@@ -1,5 +1,5 @@
 import van from "vanjs-core";
-import { A } from "@vanjs/router";
+import { A } from "../../components/A";
 
 export function Page() {
   const { div, h1, p } = van.tags;

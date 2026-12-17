@@ -1,5 +1,5 @@
 import van from "vanjs-core";
-import { A } from "@vanjs/router";
+import { A } from "./A";
 import { /*ThemeDropdown,*/ ThemeToggle } from "./ui/ThemeController";
 import { Github } from "vanjs-feather";
 import { Menu } from "vanjs-lucide";

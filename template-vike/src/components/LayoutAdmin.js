@@ -1,5 +1,5 @@
 import van from "vanjs-core";
-import { A } from "@vanjs/router";
+import { A } from "./A";
 
 export const Layout = ({ Page /* pageContext */ }) => {
   const { main, div, aside, label, input, ul, li, span } = van.tags;

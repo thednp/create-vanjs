@@ -1,5 +1,5 @@
 import van from "vanjs-core";
-import { A } from "@vanjs/router";
+import { A } from "../components/A";
 import type { Element as VanElement } from "mini-van-plate/van-plate";
 
 export const Footer = () => {

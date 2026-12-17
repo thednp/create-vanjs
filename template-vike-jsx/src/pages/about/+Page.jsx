@@ -1,4 +1,4 @@
-import { A } from "@vanjs/router";
+import { A } from "../../components/A";
 
 export function Page() {
   return (

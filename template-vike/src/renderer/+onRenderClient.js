@@ -12,6 +12,9 @@ const onRenderClient = async (pageContext) => {
   const { Page } = pageContext;
   const main = document.getElementById("main");
   const header = document.getElementById("app-header");
+  const theme = localStorage.getItem("ui-theme");
+  if (theme === "light" || theme === "dark" || theme === "system")
+    document.documentElement.dataset.theme = theme;
   // only hydrate if you have interactive/dynamic elements in Footer
   // const footer = document.getElementById("app-footer");
 

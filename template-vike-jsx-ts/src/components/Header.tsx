@@ -1,4 +1,4 @@
-import { A } from "@vanjs/router";
+import { A } from "../components/A";
 import { ThemeToggle } from "./ui/ThemeController";
 import { Github } from "vanjs-feather";
 import { Menu } from "vanjs-lucide";

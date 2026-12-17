@@ -1,4 +1,4 @@
-import { A } from "@vanjs/router";
+import { A } from "../components/A";
 
 export const Footer = () => {
   return (

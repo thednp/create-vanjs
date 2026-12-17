@@ -1,5 +1,5 @@
 import van from "vanjs-core";
-import { A } from "@vanjs/router";
+import { A } from "../components/A";
 
 export const Layout = ({ children } /* pageContext */) => {
   const open = van.state(false);
