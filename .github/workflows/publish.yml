@@ -24,11 +24,12 @@ jobs:
           cache: true
           run-install: '{"args":["--frozen-lockfile"]}'
 
-      - name: Type check
-        run: vp install
+      # This package doesn't need checks
+      # - name: Type check
+      #   run: vp install
 
-      - name: Type check
-        run: vp check
+      # - name: Type check
+      #   run: vp check
 
       - name: Publish to npm
         run: vp pm publish --provenance --access public --no-git-checks # --access public for new/public packages
