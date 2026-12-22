@@ -1,6 +1,6 @@
 import { getDashboardStats } from "../../../api/server";
 
-export type Data = ReturnType<typeof data>;
+export type Data = Awaited<ReturnType<typeof data>>;
 
 export { data };
 

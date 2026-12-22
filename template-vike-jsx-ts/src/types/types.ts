@@ -46,4 +46,5 @@ type LinkProps = Props &
     href: string;
   };
 
-type MetaType = keyof PageContext["config"] | keyof PageContext["data"];
+// type MetaType = keyof PageContext["config"] | keyof PageContext["data"];
+type MetaType = "title" | "description";

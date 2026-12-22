@@ -2,6 +2,7 @@ import van from "vanjs-core";
 import type { ChildDom } from "vanjs-core";
 import type { LinkProps } from "../types/types";
 import { usePageContext } from "../renderer/usePageContext";
+import { getValue } from "../util/getValue";
 
 type AProps = LinkProps & { children?: ChildDom };
 
@@ -20,8 +21,10 @@ export const A = ({ href, children, ...rest }: AProps, ...otherChildren: ChildDo
       href,
       "aria-current": van.derive(() => {
         const { urlPathname = "/" } = usePageContext();
-        if (urlPathname === href) return "page";
-        if (href !== "/" && urlPathname.startsWith(`${href}/`)) {
+        const HREF = getValue(href) as string;
+
+        if (urlPathname === HREF) return "page";
+        if (HREF !== "/" && urlPathname.startsWith(`${HREF}/`)) {
           return "location";
         }
         return "";

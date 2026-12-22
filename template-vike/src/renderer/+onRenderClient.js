@@ -8,10 +8,11 @@ import { Header } from "../components/Header";
 import { setPageContext } from "./usePageContext";
 import { applyMeta } from "../util/applyMeta";
 
+/** @param {import("../types/types.ts").PageContextCLIENT} pageContext */
 const onRenderClient = async (pageContext) => {
   const { Page } = pageContext;
-  const main = document.getElementById("main");
-  const header = document.getElementById("app-header");
+  const main = /** @type {HTMLElement} */ (document.getElementById("main"));
+  const header = /** @type {HTMLElement} */ (document.getElementById("app-header"));
   const theme = localStorage.getItem("ui-theme");
   if (theme === "light" || theme === "dark" || theme === "system")
     document.documentElement.dataset.theme = theme;

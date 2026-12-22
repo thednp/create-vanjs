@@ -1,9 +1,11 @@
 import { A } from "../../../components/A";
 import { usePageContext } from "../../../renderer/usePageContext";
 
+/** @typedef {{ monthlySales: string, conversionRate: string, monthlyViews: string, todayViews: string }} DashboardStats */
+
 export const Page = () => {
   const pageContext = usePageContext();
-  const data = pageContext.data;
+  const data = /** @type {DashboardStats} */ (pageContext.data);
 
   return (
     <div class="h-screen">

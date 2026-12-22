@@ -2,6 +2,11 @@ import van from "vanjs-core";
 import { Moon, Sun, SunMoon } from "vanjs-lucide";
 import { persistentState } from "../../util/persistentState";
 
+/**
+ * @typedef {import("vanjs-core").Props & Record<string, import("vanjs-core").PropValueOrDerived> & import("vanjs-core").PropsWithKnownKeys<HTMLFormElement>} ThemeControllerProps
+ * @typedef {InputEvent & { target: HTMLInputElement }} ChangeEvent
+ */
+
 const isClient = () => typeof window !== "undefined";
 
 const mediaTarget =
@@ -19,8 +24,14 @@ const getSystemTheme = () => {
 const currentTheme = persistentState("ui-theme", "system");
 const systemTheme = van.state(getSystemTheme());
 
+/**
+ * @param {ThemeControllerProps} rest
+ * @param {...import("vanjs-core").ChildDom} children
+ */
 export const ThemeController = ({ ...rest }, ...children) => {
-  const props = Object.fromEntries(Object.entries(rest).filter(([, val]) => val !== undefined));
+  const props = /** @type {ThemeControllerProps} */ (
+    Object.fromEntries(Object.entries(rest).filter(([, val]) => val !== undefined))
+  );
 
   const { form } = van.tags;
 
@@ -38,7 +49,8 @@ export const ThemeController = ({ ...rest }, ...children) => {
   // Fix 1: resolve actual theme for data-theme attribute
   van.derive(() => {
     if (!isClient()) return;
-    const resolved = currentTheme.val === "system" ? systemTheme.val : currentTheme.val;
+    const resolved =
+      currentTheme.val === "system" ? systemTheme.val : /** @type {string} */ (currentTheme.val);
     document.documentElement.setAttribute("data-theme", resolved);
   });
 
@@ -51,10 +63,11 @@ export const ThemeController = ({ ...rest }, ...children) => {
   return controllerForm;
 };
 
+/** @param {Omit<ThemeControllerProps, "theme">} initialProps */
 export const ThemeToggle = (initialProps) => {
   const { input, label, span, button } = van.tags;
-  const props = Object.fromEntries(
-    Object.entries(initialProps).filter(([, val]) => val !== undefined),
+  const props = /** @type {ThemeControllerProps} */ (
+    Object.fromEntries(Object.entries(initialProps).filter(([, val]) => val !== undefined))
   );
   const themes = ["light", "dark", "system"];
 
@@ -65,7 +78,7 @@ export const ThemeToggle = (initialProps) => {
         class: "btn btn-ghost btn-square",
         type: "button",
         onclick: () => {
-          const idx = themes.indexOf(currentTheme.val);
+          const idx = themes.indexOf(/** @type {string} */ (currentTheme.val));
           currentTheme.val = themes[(idx + 1) % 3];
         },
       },
@@ -111,8 +124,10 @@ export const ThemeToggle = (initialProps) => {
   );
 };
 
+/** @param {Omit<ThemeControllerProps, "theme">} props */
 export const ThemeDropdown = (props) => {
   const { input, div, ul, li, button, span } = van.tags;
+  /** @param {ChangeEvent} e */
   const onSelect = (e) => {
     const value = e.target.value;
     currentTheme.val = value;

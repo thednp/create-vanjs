@@ -17,6 +17,7 @@ export const config = {
     // Define new setting 'dataIsomorph'
     dataIsomorph: {
       env: { config: true },
+      /** @param {{ configDefinedAt: string, configValue: unknown }} param0 */
       effect({ configDefinedAt, configValue }) {
         if (typeof configValue !== "boolean") {
           throw new Error(`${configDefinedAt} should be a boolean`);

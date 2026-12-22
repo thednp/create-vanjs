@@ -1,3 +1,4 @@
+import type { ChildDom } from "vanjs-core";
 import van from "vanjs-core";
 import Counter from "./components/Counter";
 import "./App.css";
@@ -24,4 +25,4 @@ const App = () => {
 
 const root = document.getElementById("app") as HTMLElement;
 
-van.add(root, <App />);
+van.add(root, (<App />) as ChildDom);

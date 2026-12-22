@@ -4,6 +4,7 @@ import { useRouteData } from "@vanjs/router";
 import { getUsers } from "@/api";
 
 export const route = {
+  /** @param {Record<string, string>} _params */
   load: async (_params) => {
     return await getUsers();
   },

@@ -6,6 +6,10 @@ import { App } from "./App";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 
+/**
+ * @param {string} url
+ * @param {Record<string, string[]>} manifest
+ */
 export async function render(url, manifest) {
   setRouterState(url);
 

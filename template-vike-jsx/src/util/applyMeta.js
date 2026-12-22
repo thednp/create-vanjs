@@ -1,5 +1,6 @@
 import { getPageMeta } from "./getPageMeta";
 
+/** @param {import("../types/types.ts").PageContextCLIENT} pageContext */
 export const applyMeta = (pageContext) => {
   const title = getPageMeta(pageContext, "title");
   const description = getPageMeta(pageContext, "description");

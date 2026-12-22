@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vite-plus";
 import vanjs from "vite-plugin-vanjs";
 import vanSVG from "vite-vanjs-svg";
 import tailwind from "@tailwindcss/vite";

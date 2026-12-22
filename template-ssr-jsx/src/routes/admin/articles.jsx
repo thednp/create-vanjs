@@ -2,7 +2,10 @@ import { Meta, Title } from "@vanjs/meta";
 import { useRouteData } from "@vanjs/router";
 import { getArticles } from "@/api";
 
+/** @typedef {{ id: string, title: string, category: string, author: string }} Article */
+
 export const route = {
+  /** @param {Record<string, string>} _params */
   load: async (_params) => {
     return await getArticles();
   },
@@ -11,6 +14,7 @@ export const route = {
 export const Page = () => {
   Title("Articles");
   Meta({ name: "description", content: "Articles description" });
+  /** @type {Article[] | undefined} */
   const data = useRouteData();
 
   return [

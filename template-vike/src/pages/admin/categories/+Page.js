@@ -1,9 +1,11 @@
 import van from "vanjs-core";
 import { usePageContext } from "../../../renderer/usePageContext";
 
+/** @typedef {{ id: number, title: string, author: string }} Category */
+
 export const Page = () => {
   const pc = usePageContext();
-  const categories = pc.data;
+  const categories = /** @type {Category[]} */ (pc.data);
 
   const { h1, button, div, input, label, span, table, tbody, td, tfoot, th, thead, tr } = van.tags;
 

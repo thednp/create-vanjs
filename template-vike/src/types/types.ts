@@ -11,9 +11,8 @@ export type {
 
 import type { PageContextClient, PageContextServer } from "vike/types";
 import type { ChildDom, Props, PropsWithKnownKeys, PropValueOrDerived, State } from "vanjs-core";
-import { Element as VanElement } from "mini-van-plate/van-plate";
 
-export type PageComponent = () => VanElement | Element | ChildDom;
+export type PageComponent = () => ChildDom;
 
 type PageContextCustom = {
   Page: PageComponent;
@@ -40,4 +39,5 @@ type LinkProps = Props &
     href: string;
   };
 
-type MetaType = keyof PageContext["config"] | keyof PageContext["data"];
+// type MetaType = keyof PageContext["config"] | keyof PageContext["data"];
+type MetaType = "title" | "description";

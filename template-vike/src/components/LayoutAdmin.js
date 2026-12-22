@@ -1,6 +1,7 @@
 import van from "vanjs-core";
 import { A } from "./A";
 
+/** @param {import("../types/types.ts").LayoutProps} param0 */
 export const Layout = ({ Page /* pageContext */ }) => {
   const { main, div, aside, label, input, ul, li, span } = van.tags;
   const { svg, path } = van.tags("http://www.w3.org/2000/svg");
@@ -46,7 +47,10 @@ export const Layout = ({ Page /* pageContext */ }) => {
         class: "drawer-toggle",
         onchange: onOpenChange,
       }),
-      div({ class: "drawer-content px-4", inert: open }, Page()),
+      div(
+        { class: "drawer-content px-4", inert: open },
+        /** @type {import("vanjs-core").ChildDom} */ (Page()),
+      ),
       div(
         {
           class: "drawer-side z-40",

@@ -13,6 +13,7 @@ export const route = {
   },
 };
 
+/** @param {{ children?: JSX.Element }} [props] */
 export const Layout = (props) => {
   const open = van.state(false);
   const onOpenChange = () => {

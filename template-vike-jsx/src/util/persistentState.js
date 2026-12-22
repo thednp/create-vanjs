@@ -1,13 +1,9 @@
 import van from "vanjs-core";
-
 const isClient = () => typeof window !== "undefined";
 
 /** @typedef {string | number | boolean | Record<string, unknown>} StateValues */
 
-/**
- * @param {string} key
- * @return {string | object | null}
- */
+/** @param {string} key */
 const getStoredValue = (key) => {
   if (!isClient()) return;
   const raw = localStorage.getItem(key) || "";
@@ -33,7 +29,7 @@ const setStoredValue = (key, newValue) => {
 /**
  * @param {string} key
  * @param {StateValues} defaultValue
- * @returns {State<typeof defaultValue>}
+ * @returns {import("vanjs-core").State<StateValues>}
  */
 export const persistentState = (key, defaultValue) => {
   const initialValue = getStoredValue(key) || defaultValue;

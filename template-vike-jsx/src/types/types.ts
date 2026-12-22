@@ -10,16 +10,10 @@ export type {
 };
 
 import type { PageContextClient, PageContextServer } from "vike/types";
-import type {
-  // ChildDom,
-  Props,
-  PropsWithKnownKeys,
-  PropValueOrDerived,
-  State,
-} from "vanjs-core";
-import { Element as VanElement } from "mini-van-plate/van-plate";
+import type { ChildDom, Props, PropsWithKnownKeys, PropValueOrDerived, State } from "vanjs-core";
+// import { Element as VanElement } from "mini-van-plate/van-plate";
 
-export type PageComponent = () => (HTMLElement | VanElement) & JSX.Element;
+export type PageComponent = () => JSX.Element;
 
 type PageContextCustom = {
   Page: PageComponent;
@@ -31,7 +25,7 @@ type PageContextCustom = {
 type PageContextCLIENT = PageContextClient & PageContextCustom;
 type PageContextSERVER = PageContextServer & PageContextCustom;
 type PageContext = PageContextCLIENT | PageContextSERVER;
-type LayoutProps = { Page: PageComponent; pageContext: PageContext };
+type LayoutProps = { children: JSX.Element; pageContext: PageContext };
 
 type ChangeEvent<T extends EventTarget & Element = HTMLInputElement> = InputEvent & { target: T };
 
@@ -43,7 +37,9 @@ type LinkProps = Props &
   PropsWithKnownKeys<HTMLAnchorElement> & {
     onclick?: (e: Event) => void;
     "data-active"?: boolean;
-    href: string;
+    // href: string;
+    children?: ChildDom | JSX.Element;
   };
 
-type MetaType = keyof PageContext["config"] | keyof PageContext["data"];
+// type MetaType = keyof PageContext["config"] | keyof PageContext["data"];
+type MetaType = "title" | "description";

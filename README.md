@@ -25,7 +25,7 @@ bun create vanjs@latest
 
 ```bash
 # Vite+:
-vp create-vanjs@latest
+vpx create-vanjs@latest
 ```
 
 Then follow the prompts!

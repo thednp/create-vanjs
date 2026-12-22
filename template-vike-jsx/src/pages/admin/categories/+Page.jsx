@@ -1,8 +1,10 @@
 import { usePageContext } from "../../../renderer/usePageContext";
 
+/** @typedef {{ id: number, title: string, author: string }} Category */
+
 export const Page = () => {
   const pageContext = usePageContext();
-  const categories = pageContext.data;
+  const categories = /** @type {Category[]} */ (pageContext.data);
 
   return (
     <div class="h-screen">

@@ -7,6 +7,6 @@ export const App = () => {
   return Router();
 };
 
-const root = document.getElementById("app");
+const root = /** @type {HTMLElement} */ (document.getElementById("app"));
 
 van.add(root, App());

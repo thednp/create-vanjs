@@ -48,7 +48,7 @@ const routesToPrerender = routesFolder
       )
   : ["/"];
 
-(async () => {
+await (async () => {
   // Ensure the static directory exists
   const staticDir = toAbsolute("dist/static");
   if (!fs.existsSync(staticDir)) {

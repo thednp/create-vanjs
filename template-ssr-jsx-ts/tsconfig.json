@@ -9,7 +9,6 @@
     /* Bundler mode */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
-    "esModuleInterop": true,
     "isolatedModules": true,
     "moduleDetection": "force",
     "noEmit": true,
@@ -22,7 +21,6 @@
     "noUncheckedSideEffectImports": true,
     "jsx": "preserve",
     "jsxImportSource": "@vanjs/jsx"
-    // "jsxImportSource": "vite-plugin-vanjs"
   },
-  "include": ["src", "src/vite-env.d.ts"]
+  "include": ["src"]
 }

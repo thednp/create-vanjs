@@ -8,6 +8,7 @@ import { getPageMeta } from "../util/getPageMeta";
 import "../assets/App.css";
 import { setPageContext } from "./usePageContext";
 
+/** @param {import("../types/types.ts").PageContextSERVER} pageContext */
 const onRenderHtml = async (pageContext) => {
   const { Page } = pageContext;
   setPageContext(pageContext);

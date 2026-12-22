@@ -22,6 +22,6 @@ export const App = () => {
   );
 };
 
-const root = document.getElementById("app");
+const root = /** @type {HTMLElement} */ (document.getElementById("app"));
 
-van.add(root, App());
+van.add(root, /** @type {import("vanjs-core").ChildDom} */ (App()));

@@ -1,4 +1,3 @@
-// @ts-expect-error - this is JS file
 import { getUsers } from "../../../api/server";
 
 export type User = {

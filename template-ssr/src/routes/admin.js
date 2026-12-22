@@ -13,6 +13,7 @@ export const route = {
   },
 };
 
+/** @param {{ children?: import("vanjs-core").ChildDom[] }} [props] */
 export const Layout = (props) => {
   const { div, aside, label, input, ul, li, span } = van.tags;
   const { svg, path } = van.tags("http://www.w3.org/2000/svg");

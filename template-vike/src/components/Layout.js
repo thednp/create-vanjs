@@ -5,5 +5,5 @@ import van from "vanjs-core";
  */
 export function Layout({ Page /*, pageContext*/ }) {
   const { main } = van.tags;
-  return main({ id: "main" }, Page());
+  return main({ id: "main" }, /** @type {import("vanjs-core").ChildDom} */ (Page()));
 }

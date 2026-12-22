@@ -1,0 +1,6 @@
+# create-vanjs
+
+🍦 Quick tool for scaffolding your first VanJS project
+
+Entry points: dist/index.mjs (ESM; package is ESM-only, no CJS), dist/index.js (browser global ), types in dist/index.d.mts.
+See AGENTS.md for commands and conventions.

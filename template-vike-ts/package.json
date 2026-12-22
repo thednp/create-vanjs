@@ -18,13 +18,13 @@
     "vanjs-feather": "^0.3.0",
     "vanjs-lucide": "^0.2.0",
     "vike": "0.5.1",
-    "vite": "^8.4.4",
+    "vite": "^8.4.5",
     "vite-plugin-vanjs": "^0.3.0",
     "vite-vanjs-svg": "^0.2.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }

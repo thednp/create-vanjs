@@ -1,6 +1,7 @@
 import van from "vanjs-core";
 import { A } from "../components/A";
 
+/** @param {import("../types/types.ts").LayoutProps} props */
 export const Layout = ({ children } /* pageContext */) => {
   const open = van.state(false);
   const onOpenChange = () => {

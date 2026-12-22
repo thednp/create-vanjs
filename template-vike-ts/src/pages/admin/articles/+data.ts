@@ -1,4 +1,3 @@
-// @ts-expect-error - this is JS file
 import { getArticles } from "../../../api/server";
 
 export type Article = {

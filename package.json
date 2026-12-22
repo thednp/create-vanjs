@@ -1,6 +1,6 @@
 {
   "name": "create-vanjs",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "🍦 Quick tool for scaffolding your first VanJS project",
   "keywords": [
     "starter-template",
@@ -20,29 +20,37 @@
   "bin": {
     "create-vanjs": "index.js"
   },
+  "source": "./src/index.ts",
   "files": [
-    "index.js",
-    "template-*/**",
-    "!template-*/dist",
-    "!template-*/node_modules",
-    "!template-*/package-lock.json",
-    "!template-*/pnpm-lock.json",
-    "!template-*/pnpm-lock.yaml",
-    "!template-*/pnpm-workspace.yaml",
-    "!template-*/bun.lockb",
+    "dist",
     "README.md",
     "LICENSE",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "llms.txt",
     "package.json"
   ],
   "type": "module",
-  "main": "index.js",
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.mjs"
+    }
+  },
   "scripts": {
+    "prepare": "vp config",
+    "pre-test": "vpr clean-coverage",
+    "clean-coverage": "rm -rf coverage .nyc_output",
+    "test": "vpx dev-test.js",
+    "prepublishOnly": "pnpm up-deps",
     "check": "vp check",
     "clean": "rm -rf vanjs-project template-*/dist template-*/node_modules template-*/package-lock.json template-*/pnpm-lock.yaml template-*/bun.lockb",
-    "prepublishOnly": "pnpm up-deps",
     "up-templates": "for dir in template-*; do echo \"[$dir]\"; printf 'allowBuilds:\\n  esbuild: true\\nminimumReleaseAge: 0\\n' > \"$dir/pnpm-workspace.yaml\"; (cd \"$dir\" && pnpm up --latest --trust-lockfile); done",
-    "up-deps": "vp up --latest && vpr up-templates",
-    "test": "node dev-test.js"
+    "up-deps": "vp up --latest && vpr up-templates"
   },
   "dependencies": {
     "@clack/prompts": "^1.9.0",
@@ -52,9 +60,8 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "vite-plus": "^1.11.0"
-  },
-  "engines": {
-    "node": ">=22.0.0"
+    "@vitest/coverage-istanbul": "catalog:",
+    "typescript": "7.1.2",
+    "vite-plus": "catalog:"
   }
 }
