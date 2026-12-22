@@ -24,9 +24,8 @@ jobs:
           cache: true
           run-install: '{"args":["--frozen-lockfile"]}'
 
-      # This package doesn't need checks
-      # - name: Type check
-      #   run: vp install
+      - name: Test
+        run: vpr test
 
       # - name: Type check
       #   run: vp check
