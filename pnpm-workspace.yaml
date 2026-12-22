@@ -1,5 +1,5 @@
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
   vitest: 5.1.2
   vite-plus: 1.11.1
   "@vitest/browser-playwright": 5.1.2
@@ -18,8 +18,3 @@ minimumReleaseAgeExclude:
 overrides:
   vite@*: "catalog:"
   vitest@*: "catalog:"
-peerDependencyRules:
-  allowAny:
-    - vitest
-  allowedVersions:
-    vitest: "*"

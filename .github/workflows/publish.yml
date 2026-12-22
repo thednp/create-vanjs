@@ -25,6 +25,9 @@ jobs:
           run-install: '{"args":["--frozen-lockfile"]}'
 
       - name: Type check
+        run: vp install
+
+      - name: Type check
         run: vp check
 
       - name: Publish to npm
